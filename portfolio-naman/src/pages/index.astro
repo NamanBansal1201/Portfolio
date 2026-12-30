@@ -35,7 +35,7 @@ const steps = [
 
 const faqs = [
   { q: 'How much does it cost?', a: '$499 for the full site, flat. Half to start, half at launch. The care plan is $49 a month and optional.' },
-  { q: 'How long does it take?', a: 'Most sites go live about two weeks after I get your photos and details.' },
+  { q: 'How long does it take?', a: 'You get a delivery date with the mockup — before you pay anything, so there are no surprises.' },
   { q: "What if I don't like the mockup?", a: 'You pay nothing. The mockup is free, and there\u2019s no obligation to continue.' },
   { q: 'Do I own the site?', a: "Yes. It's yours at launch, and the domain is registered in your name." },
   { q: 'What do you need from me?', a: 'Photos of your place, your menu or services with prices, your hours, and your contact details. A logo if you have one.' },
@@ -270,8 +270,8 @@ const faqs = [
           <p class="eyebrow">Contact</p>
           <h2 id="contact-title">Start with a free mockup</h2>
           <p>
-            Tell me what your business is and where you're stuck. I reply within one business day,
-            usually with a first question or two.
+            Tell me what your business is and where you're stuck. I read every enquiry myself
+            and come back with a first question or two.
           </p>
         </div>
         <p class="signoff">
@@ -280,7 +280,7 @@ const faqs = [
         </p>
       </div>
       <div class="form-panel" data-reveal>
-        <!-- Web3Forms: paste the access key into WEB3FORMS_KEY in the script below -->
+        <!-- Web3Forms: key is in WEB3FORMS_KEY in the script below -->
         <form class="form" id="mockup-form" novalidate>
           <div class="field">
             <label for="f-name">Name</label>
@@ -316,7 +316,7 @@ const faqs = [
           </p>
         </form>
         <div class="form-success" id="mockup-success" hidden>
-          <h3>Got it. I'll reply within one business day about your free mockup.</h3>
+          <h3>Got it. Your free mockup request is in.</h3>
           <p class="small muted">— Naman</p>
         </div>
       </div>
@@ -325,9 +325,8 @@ const faqs = [
 </BaseLayout>
 
 <script>
-  // Web3Forms — paste your access key from https://web3forms.com (Settings → Access Key).
-  // With no key the form shows its honest error state: never a fake success.
-  const WEB3FORMS_KEY = '';
+  // Web3Forms — access key from https://web3forms.com (Settings → Access Key).
+  const WEB3FORMS_KEY = 'f891e1e1-63cc-466f-8075-b95186c23c61';
 
   const form = document.getElementById('mockup-form') as HTMLFormElement | null;
   const success = document.getElementById('mockup-success');

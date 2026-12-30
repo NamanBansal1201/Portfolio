@@ -6,8 +6,8 @@ sites are the only proof shown, and they're labeled as demos. Signed "Naman".
 
 Facts used (user-supplied): free homepage mockup first, pay only if you like it ·
 full site $499 flat, half to start, half at launch · care plan $49/month ·
-2 revision rounds · email nbansal9886@gmail.com ·
-"Most sites go live in about two weeks" → [NEED: confirm timeline] (see flags).
+2 revision rounds · email nbansal9886@gmail.com.
+(Delivery-time and reply-time claims removed at owner's request — see flags.)
 
 ## Home
 
@@ -51,15 +51,15 @@ full site $499 flat, half to start, half at launch · care plan $49/month ·
      Demo dashboard link → /dashboard/ — "Open the demo dashboard" (labeled Demo data)
   6. FAQ (heading: "Questions people ask")
      - Q: "How much does it cost?" A: "$499 for the full site, flat. Half to start, half at launch. The care plan is $49 a month and optional."
-     - Q: "How long does it take?" A: "Most sites go live about two weeks after I get your photos and details." [NEED: confirm timeline]
+     - Q: "How long does it take?" A: "You get a delivery date with the mockup — before you pay anything, so there are no surprises."
      - Q: "What if I don't like the mockup?" A: "You pay nothing. The mockup is free, and there's no obligation to continue."
      - Q: "Do I own the site?" A: "Yes. It's yours at launch, and the domain is registered in your name."
      - Q: "What do you need from me?" A: "Photos of your place, your menu or services with prices, your hours, and your contact details. A logo if you have one."
   7. Contact CTA (heading: "Start with a free mockup")
-     Body: "Tell me what your business is and where you're stuck. I reply within one business day, usually with a first question or two."
+     Body: "Tell me what your business is and where you're stuck. I read every enquiry myself and come back with a first question or two."
      Form: Name · Business type (select) · Email · What do you need? (textarea)
      Submit: "Send my details"
-     Success: "Got it. I'll reply within one business day about your free mockup."
+     Success: "Got it. Your free mockup request is in."
      Error: "That didn't send. Email me at nbansal9886@gmail.com and I'll pick it up from there."
      Sign-off: "Naman"
      Email: nbansal9886@gmail.com (mailto)
@@ -68,7 +68,7 @@ full site $499 flat, half to start, half at launch · care plan $49/month ·
 
 - H1: "Start with a free mockup"
 - Subhead: "No payment details, no contract. You see the homepage first."
-- Form: same as Home form + note under submit: "I reply within one business day."
+- Form: same as Home form (no note under submit — time promises removed at owner's request)
 - "What I need from you" rows:
   - Photos — "Your storefront, your product, your team. Phone photos are fine."
   - Menu or services with prices — "A photo of the printed menu or a typed list works."
@@ -113,7 +113,7 @@ full site $499 flat, half to start, half at launch · care plan $49/month ·
 | Page | Title | Description |
 |---|---|---|
 | Home | Naman — Websites for local businesses | Fast, beautiful sites for cafes, salons, groomers and trades. Free homepage mockup first, $499 flat if you like it. |
-| Contact | Free Homepage Mockup — Naman | Send your details and see a homepage mockup before you pay anything. Reply within one business day. |
+| Contact | Free Homepage Mockup — Naman | Send your details and see a homepage mockup before you pay anything. |
 | Dashboard | Enquiry Dashboard (demo) — Naman | What the care-plan enquiry dashboard looks like: leads, sources, response times. Demo data. |
 | 404 | Page not found — Naman | That link is off the map. See the demo sites or start a free mockup. |
 
@@ -121,7 +121,6 @@ full site $499 flat, half to start, half at launch · care plan $49/month ·
 
 | Claim / item | Why it's flagged | What unlocks it |
 |---|---|---|
-| "Most sites go live about two weeks" | Timeline not supplied by you | Your real average, or replace with "I'll give you a date with the mockup" |
-| "I reply within one business day" | Promise not confirmed | Your real reply time |
+| "Most sites go live about two weeks" + "I reply within one business day" | Both promises removed at owner's request (2026-12-30) | Keep them out until you have numbers you can hold to |
 | Demo preview screenshots | Built after the demos | Auto-taken at QA stage; swap anytime |
 | Domain/hosting wording in FAQ | Not specified | Adjust if you hand off differently |

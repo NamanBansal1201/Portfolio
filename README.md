@@ -71,9 +71,6 @@ the domain root. Before going live, swap the `https://example.com` placeholders
    badges for both demos. Full list in each site's `COPY.md` → `[NEED] flags` table.
 4. **Photos** — both demos ship Burst (Shopify free license) images in `public/images/`;
    drop in the client's photos with the same filenames.
-5. **Portfolio claims to confirm** — "about two weeks" timeline and "one business day"
-   reply time (`portfolio-naman/COPY.md` → `[NEED] flags`). Contact email is already set
-   to `nbansal9886@gmail.com`.
 
 ## Quality
 

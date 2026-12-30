@@ -45,7 +45,7 @@ Home · Contact · /dashboard (demo of the care-plan dashboard) · 404
 (Footer: nav, email placeholder, demo links, "built by Naman" line)
 
 ### Contact (contact)
-1. Page header — what happens after you send (reply within one business day, then a free mockup)
+1. Page header — what happens after you send (a free mockup; no time promises — delivery/reply times removed at owner's request)
 2. Enquiry form — name, business type (select), what they need (textarea), email → success state
 3. Plain facts — price recap, what to send (photos, menu/services, hours)
 4. Email block — placeholder address

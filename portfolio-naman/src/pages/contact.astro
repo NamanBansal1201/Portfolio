@@ -2,8 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const title = 'Free Homepage Mockup — Naman';
-const description =
-  'Send your details and see a homepage mockup before you pay anything. Reply within one business day.';
+const description = 'Send your details and see a homepage mockup before you pay anything.';
 
 const needs = [
   { t: 'Photos', d: 'Your storefront, your product, your team. Phone photos are fine.' },
@@ -47,7 +46,7 @@ const needs = [
         </div>
 
         <div class="form-panel" data-reveal>
-          <!-- Web3Forms: paste the access key into WEB3FORMS_KEY in the script below -->
+          <!-- Web3Forms: key is in WEB3FORMS_KEY in the script below -->
           <form class="form" id="contact-form" novalidate>
             <div class="field">
               <label for="c-name">Name</label>
@@ -76,7 +75,6 @@ const needs = [
               <textarea id="c-need" name="need" rows="4"></textarea>
             </div>
             <button class="btn btn-primary" type="submit">Send my details</button>
-            <p class="small muted submit-note">I reply within one business day.</p>
             <p class="error" id="c-form-error" hidden>
               That didn't send. Email me at
               <a class="link" href="mailto:nbansal9886@gmail.com">nbansal9886@gmail.com</a> and I'll pick it
@@ -84,7 +82,7 @@ const needs = [
             </p>
           </form>
           <div class="form-success" id="contact-success" hidden>
-            <h2>Got it. I'll reply within one business day about your free mockup.</h2>
+            <h2>Got it. Your free mockup request is in.</h2>
             <p class="small muted">— Naman</p>
           </div>
         </div>
@@ -94,9 +92,8 @@ const needs = [
 </BaseLayout>
 
 <script>
-  // Web3Forms — paste your access key from https://web3forms.com (Settings → Access Key).
-  // With no key the form shows its honest error state: never a fake success.
-  const WEB3FORMS_KEY = '';
+  // Web3Forms — access key from https://web3forms.com (Settings → Access Key).
+  const WEB3FORMS_KEY = 'f891e1e1-63cc-466f-8075-b95186c23c61';
 
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const success = document.getElementById('contact-success');
@@ -224,10 +221,6 @@ const needs = [
     font-family: var(--font-body);
     font-size: var(--step-0);
     font-weight: 400;
-  }
-
-  .submit-note {
-    margin-top: calc(-1 * var(--space-2));
   }
 
   /* [hidden] must beat the grid display of .form / .form-success */
