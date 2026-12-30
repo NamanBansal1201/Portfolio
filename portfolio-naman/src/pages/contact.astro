@@ -1,0 +1,238 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Free Homepage Mockup — Naman';
+const description =
+  'Send your details and see a homepage mockup before you pay anything. Reply within one business day.';
+
+const needs = [
+  { t: 'Photos', d: 'Your storefront, your product, your team. Phone photos are fine.' },
+  { t: 'Menu or services with prices', d: 'A photo of the printed menu or a typed list works.' },
+  { t: 'Hours', d: "Including the days you're closed." },
+  { t: 'Contact details', d: 'Phone, email, and the address you want on the site.' },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section contact-page">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Contact</p>
+        <h1>Start with a free mockup</h1>
+        <p>No payment details, no contract. You see the homepage first.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div data-reveal>
+          <h2 class="needs-title">What I need from you</h2>
+          <ul class="rows needs">
+            {
+              needs.map((item) => (
+                <li>
+                  <h3>{item.t}</h3>
+                  <p>{item.d}</p>
+                </li>
+              ))
+            }
+          </ul>
+
+          <p class="price-recap">
+            Full site $499 flat · Half to start, half at launch · Care plan $49/month optional
+          </p>
+
+          <p class="signoff">
+            Naman<br />
+            <a class="link" href="mailto:nbansal9886@gmail.com">nbansal9886@gmail.com</a>
+          </p>
+        </div>
+
+        <div class="form-panel" data-reveal>
+          <!-- PLACEHOLDER ENDPOINT: replace FORM_ENDPOINT below with the real form service URL (e.g. Formspree) -->
+          <form class="form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="c-name">Name</label>
+              <input id="c-name" name="name" type="text" autocomplete="name" required />
+              <p class="error" id="c-name-error" hidden>Enter your name.</p>
+            </div>
+            <div class="field">
+              <label for="c-business">Business type</label>
+              <select id="c-business" name="business">
+                <option value="">Choose one</option>
+                <option>Café or bakery</option>
+                <option>Salon or barbershop</option>
+                <option>Restaurant or bar</option>
+                <option>Trades (plumbing, electrical, landscaping)</option>
+                <option>Grooming or vet</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input id="c-email" name="email" type="email" autocomplete="email" required />
+              <p class="error" id="c-email-error" hidden>Enter a valid email address.</p>
+            </div>
+            <div class="field">
+              <label for="c-need">What do you need?</label>
+              <textarea id="c-need" name="need" rows="4"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Send my details</button>
+            <p class="small muted submit-note">I reply within one business day.</p>
+            <p class="error" id="c-form-error" hidden>
+              That didn't send. Email me at
+              <a class="link" href="mailto:nbansal9886@gmail.com">nbansal9886@gmail.com</a> and I'll pick it
+              up from there.
+            </p>
+          </form>
+          <div class="form-success" id="contact-success" hidden>
+            <h2>Got it. I'll reply within one business day about your free mockup.</h2>
+            <p class="small muted">— Naman</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // PLACEHOLDER ENDPOINT: set to a real form service URL (e.g. Formspree) to enable POST.
+  const FORM_ENDPOINT = '';
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const success = document.getElementById('contact-success');
+
+  const showError = (input: HTMLElement, errorId: string, show: boolean) => {
+    const err = document.getElementById(errorId);
+    if (err) err.hidden = !show;
+    input.setAttribute('aria-invalid', String(show));
+    if (show) input.setAttribute('aria-describedby', errorId);
+    else input.removeAttribute('aria-describedby');
+  };
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = form.querySelector<HTMLInputElement>('#c-name')!;
+    const email = form.querySelector<HTMLInputElement>('#c-email')!;
+
+    const nameBad = !name.value.trim();
+    const emailBad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    showError(name, 'c-name-error', nameBad);
+    showError(email, 'c-email-error', emailBad);
+    if (nameBad || emailBad) {
+      (nameBad ? name : email).focus();
+      return;
+    }
+
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    const finish = () => {
+      form.hidden = true;
+      if (success) {
+        success.hidden = false;
+        success.setAttribute('tabindex', '-1');
+        success.focus();
+      }
+    };
+
+    if (!FORM_ENDPOINT) {
+      // Demo mode: no endpoint configured.
+      setTimeout(finish, 400);
+      return;
+    }
+
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      finish();
+    } catch {
+      document.getElementById('c-form-error')!.hidden = false;
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  });
+</script>
+
+<style>
+  .contact-page {
+    padding-top: clamp(var(--space-7), 8vw, var(--space-8));
+  }
+
+  .contact-page h1 {
+    font-size: var(--step-5);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    margin-top: var(--space-3);
+    max-width: 18ch;
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+    margin-top: var(--space-7);
+  }
+
+  .needs-title {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+  }
+
+  /* the needs list has no numbers — collapse the num column */
+  .needs li {
+    grid-template-columns: 1fr;
+  }
+
+  .needs p {
+    grid-column: 1;
+  }
+
+  .price-recap {
+    margin-top: var(--space-5);
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    font-size: var(--step--1);
+    font-variant-numeric: tabular-nums;
+    max-width: 44rem;
+  }
+
+  .signoff {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    margin-top: var(--space-6);
+  }
+
+  .signoff .link {
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    font-weight: 400;
+  }
+
+  .submit-note {
+    margin-top: calc(-1 * var(--space-2));
+  }
+
+  /* [hidden] must beat the grid display of .form / .form-success */
+  #contact-form[hidden],
+  #contact-success[hidden],
+  .error[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--space-9);
+    }
+  }
+</style>

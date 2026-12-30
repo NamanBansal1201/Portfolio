@@ -1,0 +1,676 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero3D from '../components/Hero3D.astro';
+
+const title = 'Naman — Websites for local businesses';
+const description =
+  'Fast, beautiful sites for cafes, salons, groomers and trades. Free homepage mockup first, $499 flat if you like it.';
+
+const offerRows = [
+  { label: 'Homepage mockup', value: 'Free, before any payment', chip: 'Free' },
+  { label: 'Full site', value: '$499 flat' },
+  { label: 'To start', value: 'Half when you approve the mockup' },
+  { label: 'At launch', value: "Half when it's live" },
+  { label: 'Care plan, optional', value: '$49 a month after launch' },
+];
+
+const included = [
+  { n: '01', t: 'Homepage', d: "Your promise, your photos, your reviews, one clear action. The page people land on." },
+  { n: '02', t: 'Services or menu page', d: 'Everything you offer with prices, readable on a phone in ten seconds.' },
+  { n: '03', t: 'About', d: "Who's behind the business and why you do it, in your own words." },
+  { n: '04', t: 'Reviews section', d: 'Your real reviews on your own site, where people read them before they call.' },
+  { n: '05', t: 'Contact page', d: 'Map, hours, phone, and a form that sends every enquiry straight to you.' },
+  { n: '06', t: 'Mobile-first', d: "Built on a phone first, because that's where your customers are." },
+  { n: '07', t: 'Basic SEO', d: 'Page titles, descriptions and business details so Google knows what you are and where you are.' },
+  { n: '08', t: 'Launch help', d: 'I publish it, connect your domain, and check it on your phone and mine before we call it live.' },
+  { n: '09', t: 'Two revision rounds', d: 'Two passes of changes after the first build.' },
+];
+
+const steps = [
+  { n: '01', t: 'Free mockup', d: 'You send photos, your menu or services, and your hours. I send back a homepage mockup.' },
+  { n: '02', t: 'You approve the look', d: "We change what you don't like. If it's still not right, you walk away and pay nothing." },
+  { n: '03', t: 'I build it', d: 'The rest of the pages, your content, wired to your domain, checked on phone and desktop.' },
+  { n: '04', t: 'Launch and dashboard', d: 'We go live, and your dashboard shows every enquiry the site brings in.' },
+];
+
+const faqs = [
+  { q: 'How much does it cost?', a: '$499 for the full site, flat. Half to start, half at launch. The care plan is $49 a month and optional.' },
+  { q: 'How long does it take?', a: 'Most sites go live about two weeks after I get your photos and details.' },
+  { q: "What if I don't like the mockup?", a: 'You pay nothing. The mockup is free, and there\u2019s no obligation to continue.' },
+  { q: 'Do I own the site?', a: "Yes. It's yours at launch, and the domain is registered in your name." },
+  { q: 'What do you need from me?', a: 'Photos of your place, your menu or services with prices, your hours, and your contact details. A logo if you have one.' },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow">Websites for local businesses</p>
+        <h1>Websites for local businesses that deserve to be found.</h1>
+        <span class="hero__rule" aria-hidden="true"></span>
+        <p class="hero__sub">
+          I build fast, beautiful websites for cafes, salons, groomers and trades — the kind your
+          reviews already deserve.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn-primary" href="/naman/contact/">Get a free homepage mockup</a>
+          <a class="btn btn-secondary" href="#demos">See the two demos</a>
+        </div>
+      </div>
+      <div class="hero__scene">
+        <Hero3D />
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="hero-strip">
+        <span class="small muted">Open the demos:</span>
+        <a href="/maple-crumb/">
+          Maple &amp; Crumb <span class="tag tag--demo">Demo</span>
+        </a>
+        <a href="/willow-lane/">
+          Willow Lane Salon <span class="tag tag--demo">Demo</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- The offer -->
+  <section class="section" id="offer" aria-labelledby="offer-title">
+    <div class="wrap offer">
+      <div data-reveal>
+        <div class="section-head">
+          <p class="eyebrow">The offer</p>
+          <h2 id="offer-title">See it first. Pay only if you like it.</h2>
+          <p>
+            I build a mockup of your homepage before you pay anything. You look at it, tell me what
+            you think, and decide from there. If it's not what you wanted, you pay nothing and we're
+            done. If it is, the full site is $499 flat.
+          </p>
+        </div>
+        <a class="btn btn-primary" href="/naman/contact/">Get a free homepage mockup</a>
+      </div>
+      <ul class="offer-rows" data-reveal-group>
+        {
+          offerRows.map((row) => (
+            <li data-reveal>
+              <span>{row.label}</span>
+              <span class="leader" aria-hidden="true" />
+              <span class="value">
+                {row.chip && <span class="chip">{row.chip}</span>}
+                {row.chip ? row.value.replace(/^Free, /, '') : row.value}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- What's included -->
+  <section class="section section--tight" aria-labelledby="included-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Included</p>
+        <h2 id="included-title">What $499 gets you</h2>
+      </div>
+      <ul class="rows" data-reveal-group>
+        {
+          included.map((item) => (
+            <li data-reveal>
+              <span class="num">{item.n}</span>
+              <h3>{item.t}</h3>
+              <p>{item.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Live demos -->
+  <section class="section" id="demos" aria-labelledby="demos-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Live demos</p>
+        <h2 id="demos-title">Two sites you can open right now</h2>
+        <p>
+          Demo businesses I built to show the work. No invented clients, no borrowed photos of
+          someone else's brand.
+        </p>
+      </div>
+      <div class="demos-grid" data-reveal-group>
+        <a class="demo-card" href="/maple-crumb/" data-reveal>
+          <div class="preview">
+            <div class="preview__bar">
+              <span class="preview__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              maple-crumb
+            </div>
+            <div class="preview__shot">
+              <span class="preview__ph">Maple &amp; Crumb — homepage</span>
+              <img
+                src="/naman/previews/home-a.jpg"
+                alt="Preview of the Maple & Crumb demo site homepage"
+                width="1600"
+                height="1000"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </div>
+          </div>
+          <p class="demo-card__head">
+            <strong>Maple &amp; Crumb</strong> <span class="tag tag--demo">Demo</span>
+          </p>
+          <p class="demo-card__body">
+            Maple &amp; Crumb, a cafe. Food photography, a printed-menu layout with prices,
+            tap-to-call on every screen.
+          </p>
+          <span class="demo-card__go" aria-hidden="true">Open the site →</span>
+        </a>
+        <a class="demo-card" href="/willow-lane/" data-reveal>
+          <div class="preview">
+            <div class="preview__bar">
+              <span class="preview__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              willow-lane
+            </div>
+            <div class="preview__shot">
+              <span class="preview__ph">Willow Lane Salon — homepage</span>
+              <img
+                src="/naman/previews/home-b.jpg"
+                alt="Preview of the Willow Lane Salon demo site homepage"
+                width="1600"
+                height="1000"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </div>
+          </div>
+          <p class="demo-card__head">
+            <strong>Willow Lane Salon</strong> <span class="tag tag--demo">Demo</span>
+          </p>
+          <p class="demo-card__body">
+            Willow Lane Salon. A calm, airy site with a full price list, stylist profiles and a
+            booking form.
+          </p>
+          <span class="demo-card__go" aria-hidden="true">Open the site →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section--tight" aria-labelledby="how-title">
+    <div class="wrap how">
+      <div data-reveal>
+        <div class="section-head">
+          <p class="eyebrow">Process</p>
+          <h2 id="how-title">How it works</h2>
+        </div>
+        <ul class="rows" data-reveal-group>
+          {
+            steps.map((item) => (
+              <li data-reveal>
+                <span class="num">{item.n}</span>
+                <h3>{item.t}</h3>
+                <p>{item.d}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="btn btn-primary how__cta" href="/naman/contact/">Get a free homepage mockup</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Care plan (sage band) -->
+  <section class="band-sage care" aria-labelledby="care-title">
+    <div class="wrap care__inner" data-reveal>
+      <div>
+        <p class="eyebrow">Care plan</p>
+        <h2 id="care-title">After launch, if you want it</h2>
+        <p class="care__body">
+          $49 a month: hosting help, small updates when your hours or menu change, and a private
+          dashboard showing the enquiries the site has brought in. Skip it and the site still runs,
+          and it's still yours.
+        </p>
+      </div>
+      <p class="care__link">
+        <a class="link" href="/naman/dashboard/">Open the demo dashboard</a>
+        <span class="tag tag--demo">Demo data</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions people ask</h2>
+      </div>
+      <div class="faq" data-reveal>
+        {
+          faqs.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p class="answer">{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section class="section contact-cta" aria-labelledby="contact-title">
+    <div class="wrap contact-cta__grid">
+      <div data-reveal>
+        <div class="section-head">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Start with a free mockup</h2>
+          <p>
+            Tell me what your business is and where you're stuck. I reply within one business day,
+            usually with a first question or two.
+          </p>
+        </div>
+        <p class="signoff">
+          Naman<br />
+          <a class="link" href="mailto:nbansal9886@gmail.com">nbansal9886@gmail.com</a>
+        </p>
+      </div>
+      <div class="form-panel" data-reveal>
+        <!-- PLACEHOLDER ENDPOINT: replace FORM_ENDPOINT below with the real form service URL (e.g. Formspree) -->
+        <form class="form" id="mockup-form" novalidate>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required />
+            <p class="error" id="f-name-error" hidden>Enter your name.</p>
+          </div>
+          <div class="field">
+            <label for="f-business">Business type</label>
+            <select id="f-business" name="business">
+              <option value="">Choose one</option>
+              <option>Café or bakery</option>
+              <option>Salon or barbershop</option>
+              <option>Restaurant or bar</option>
+              <option>Trades (plumbing, electrical, landscaping)</option>
+              <option>Grooming or vet</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required />
+            <p class="error" id="f-email-error" hidden>Enter a valid email address.</p>
+          </div>
+          <div class="field">
+            <label for="f-need">What do you need?</label>
+            <textarea id="f-need" name="need" rows="4"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Send my details</button>
+          <p class="error" id="f-form-error" hidden>
+            That didn't send. Email me at
+            <a class="link" href="mailto:nbansal9886@gmail.com">nbansal9886@gmail.com</a> and I'll pick it up
+            from there.
+          </p>
+        </form>
+        <div class="form-success" id="mockup-success" hidden>
+          <h3>Got it. I'll reply within one business day about your free mockup.</h3>
+          <p class="small muted">— Naman</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // PLACEHOLDER ENDPOINT: set to a real form service URL (e.g. Formspree) to enable POST.
+  const FORM_ENDPOINT = '';
+
+  const form = document.getElementById('mockup-form') as HTMLFormElement | null;
+  const success = document.getElementById('mockup-success');
+
+  const showError = (input: HTMLElement, errorId: string, show: boolean) => {
+    const err = document.getElementById(errorId);
+    if (err) err.hidden = !show;
+    input.setAttribute('aria-invalid', String(show));
+    if (show) input.setAttribute('aria-describedby', errorId);
+    else input.removeAttribute('aria-describedby');
+  };
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = form.querySelector<HTMLInputElement>('#f-name')!;
+    const email = form.querySelector<HTMLInputElement>('#f-email')!;
+
+    const nameBad = !name.value.trim();
+    const emailBad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    showError(name, 'f-name-error', nameBad);
+    showError(email, 'f-email-error', emailBad);
+    if (nameBad || emailBad) {
+      (nameBad ? name : email).focus();
+      return;
+    }
+
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    const finish = () => {
+      form.hidden = true;
+      if (success) success.hidden = false;
+    };
+
+    if (!FORM_ENDPOINT) {
+      // Demo mode: no endpoint configured.
+      setTimeout(finish, 400);
+      return;
+    }
+
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      finish();
+    } catch {
+      document.getElementById('f-form-error')!.hidden = false;
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  });
+</script>
+
+<style>
+  /* ---------- hero ---------- */
+  .hero {
+    padding-top: clamp(var(--space-7), 8vw, var(--space-9));
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .hero__text h1 {
+    font-size: var(--step-5);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-top: var(--space-4);
+    max-width: 15ch;
+  }
+
+  .hero__rule {
+    display: block;
+    width: min(220px, 40%);
+    height: 6px;
+    background: var(--color-accent);
+    margin-top: var(--space-5);
+    transform-origin: left center;
+    animation: draw-in var(--duration-slow) var(--ease-out) 250ms both;
+  }
+
+  @keyframes draw-in {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__rule {
+      animation: none;
+    }
+  }
+
+  .hero__sub {
+    margin-top: var(--space-5);
+    font-size: var(--step-1);
+    color: var(--color-muted);
+    max-width: 52ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .hero__scene {
+    width: 100%;
+    max-width: 520px;
+    justify-self: start;
+  }
+
+  .hero-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-6);
+    padding-block: var(--space-4);
+    margin-top: var(--space-7);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--step--1);
+  }
+
+  .hero-strip a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .hero-strip a:hover {
+    color: var(--color-accent-ink);
+  }
+
+  @media (min-width: 900px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-8);
+    }
+
+    .hero__scene {
+      justify-self: end;
+    }
+  }
+
+  /* ---------- offer ---------- */
+  .offer {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .offer-rows {
+    margin-top: 0;
+  }
+
+  .offer-rows li > span:first-child {
+    font-weight: 500;
+  }
+
+  @media (min-width: 900px) {
+    .offer {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: var(--space-9);
+    }
+  }
+
+  /* ---------- demos ---------- */
+  .demos-grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 760px) {
+    .demos-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .demo-card {
+    display: grid;
+    gap: var(--space-4);
+    text-decoration: none;
+    padding: var(--space-4);
+    margin: calc(-1 * var(--space-4));
+    border-radius: var(--radius);
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .demo-card:hover {
+    background: var(--color-surface);
+  }
+
+  .demo-card:hover .demo-card__go {
+    color: var(--color-accent-ink);
+    transform: translateX(4px);
+  }
+
+  .demo-card__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+  }
+
+  .demo-card__head strong {
+    font-weight: 700;
+  }
+
+  .demo-card__body {
+    color: var(--color-muted);
+    font-size: var(--step--1);
+    max-width: 52ch;
+  }
+
+  .demo-card__go {
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--color-accent-ink);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .preview__shot {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: var(--color-bg);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .preview__ph {
+    font-size: var(--step--1);
+    color: var(--color-muted);
+    letter-spacing: 0.04em;
+    padding: var(--space-4);
+    text-align: center;
+  }
+
+  .preview__shot img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  /* ---------- how ---------- */
+  .how__cta {
+    margin-top: var(--space-6);
+  }
+
+  /* ---------- care band ---------- */
+  .care {
+    padding-block: clamp(var(--space-8), 10vw, var(--space-9));
+  }
+
+  .care__inner {
+    display: grid;
+    gap: var(--space-6);
+    align-items: end;
+  }
+
+  .care h2 {
+    font-size: var(--step-4);
+    letter-spacing: -0.02em;
+    margin-top: var(--space-3);
+  }
+
+  .care__body {
+    margin-top: var(--space-4);
+    max-width: 56ch;
+    opacity: 0.9;
+  }
+
+  .care__link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-weight: 500;
+  }
+
+  @media (min-width: 900px) {
+    .care__inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      justify-items: start;
+    }
+
+    .care__link {
+      justify-self: end;
+    }
+  }
+
+  /* ---------- contact cta ---------- */
+  .contact-cta {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .contact-cta__grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .signoff {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    margin-top: var(--space-6);
+  }
+
+  .signoff .link {
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    font-weight: 400;
+  }
+
+  @media (min-width: 900px) {
+    .contact-cta__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--space-9);
+    }
+  }
+
+  :global(.form-success[hidden]),
+  .form[hidden] {
+    display: none;
+  }
+</style>

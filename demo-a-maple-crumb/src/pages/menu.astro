@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MenuRow from '../components/MenuRow.astro';
+
+const title = 'Menu — Maple & Crumb';
+const description =
+  'Pastries, breakfast, lunch and coffee, baked in small batches all morning. Prices and hours inside.';
+
+const sections = [
+  {
+    id: 'from-the-oven',
+    heading: 'From the oven',
+    items: [
+      { name: 'Butter croissant', price: '3.75' },
+      { name: 'Morning bun', note: 'Cardamom sugar', price: '4.00' },
+      { name: 'Cinnamon roll', note: 'Brown butter icing', price: '4.25' },
+      { name: 'Sourdough loaf', price: '7.00' },
+      { name: 'Apple galette', note: 'Slice, whole 24', price: '6.75' },
+      { name: 'Chocolate chip cookie', price: '3.25' },
+    ],
+  },
+  {
+    id: 'breakfast',
+    heading: 'Breakfast, served until 11',
+    items: [
+      { name: 'Sourdough toast', note: 'Cultured butter and jam', price: '6.50' },
+      { name: 'Egg and cheddar on a croissant', price: '8.75' },
+      { name: 'Buttermilk pancakes', note: 'Maple butter', price: '11.00' },
+      { name: 'Oatmeal', note: 'Apple and toasted pecans', price: '7.25' },
+    ],
+  },
+  {
+    id: 'lunch',
+    heading: 'Lunch, from 11',
+    items: [
+      { name: 'Turkey and swiss on sourdough', price: '11.50' },
+      { name: 'Grilled cheese', note: 'Three cheeses, tomato soup', price: '10.50' },
+      { name: 'Seasonal salad', note: 'Seeds and cider vinaigrette', price: '9.75' },
+      { name: 'Soup of the day', note: 'Cup / bowl', price: '4.50 / 6.50' },
+    ],
+  },
+  {
+    id: 'coffee',
+    heading: 'Coffee and drinks',
+    items: [
+      { name: 'Drip coffee', price: '2.75' },
+      { name: 'Espresso', price: '3.00' },
+      { name: 'Latte', price: '4.50' },
+      { name: 'Maple latte', price: '5.25' },
+      { name: 'Chai', price: '4.75' },
+      { name: 'Hot chocolate', price: '4.25' },
+      { name: 'Orange juice', note: 'Squeezed this morning', price: '4.00' },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Page header -->
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="page-head" data-reveal>
+        <p class="eyebrow">Bakery and cafe on Birch Street</p>
+        <h1>The menu</h1>
+        <p class="page-head__sub">
+          Served all day while it lasts. Everything is baked here this morning.
+        </p>
+        <p class="page-head__note">
+          Kitchen stops 30 minutes before close. Some things sell out early on Saturdays.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu sections -->
+  <section class="section menu" aria-label="Menu">
+    <div class="wrap menu__grid">
+      {
+        sections.map((section) => (
+          <div class="menu__section">
+            <div class="section-head" data-reveal>
+              <h2 id={section.id}>{section.heading}</h2>
+            </div>
+            <ul class="menu-list" data-reveal-group>
+              {section.items.map((item) => (
+                <MenuRow {...item} />
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="wrap cta-band__inner" data-reveal>
+      <div>
+        <h2 id="cta-title">Something you don't see here?</h2>
+        <p>
+          Call (555) 014-2213 or send a request. We take group orders and loaf reservations.
+        </p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn-onaccent" href="tel:+15550142213">Call now</a>
+        <a class="btn btn-onaccent-outline" href="/maple-crumb/contact/">Send a request</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    max-width: 46rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: clamp(var(--space-5), 4vw, var(--space-7));
+  }
+
+  .page-head h1 {
+    font-size: var(--step-4);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-top: var(--space-3);
+  }
+
+  .page-head__sub {
+    margin-top: var(--space-4);
+    color: var(--color-muted);
+    max-width: 34rem;
+  }
+
+  .page-head__note {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--step--1);
+    color: var(--color-muted);
+    max-width: 34rem;
+  }
+
+  .menu__grid {
+    display: grid;
+    gap: var(--space-8);
+    grid-template-columns: 1fr;
+  }
+
+  .menu__section .section-head h2 {
+    font-size: var(--step-2);
+  }
+
+  @media (min-width: 900px) {
+    .menu__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8) var(--space-9);
+      align-items: start;
+    }
+  }
+
+  .cta-band {
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+    padding-block: clamp(var(--space-8), 9vw, var(--space-9));
+  }
+
+  .cta-band__inner {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .cta-band h2 {
+    font-size: var(--step-4);
+    color: inherit;
+  }
+
+  .cta-band p {
+    margin-top: var(--space-3);
+    max-width: 34rem;
+    opacity: 0.92;
+  }
+
+  .cta-band__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .btn-onaccent {
+    background: var(--color-accent-fg);
+    color: var(--color-accent);
+  }
+
+  .btn-onaccent:hover {
+    filter: brightness(0.94);
+  }
+
+  .btn-onaccent-outline {
+    border-color: var(--color-accent-fg);
+    color: var(--color-accent-fg);
+    background: transparent;
+  }
+
+  .btn-onaccent-outline:hover {
+    background: color-mix(in srgb, var(--color-accent-fg) 16%, transparent);
+  }
+
+  @media (min-width: 900px) {
+    .cta-band__inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      justify-items: end;
+    }
+
+    .cta-band__actions {
+      justify-content: flex-end;
+    }
+  }
+</style>

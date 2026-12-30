@@ -1,0 +1,583 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MenuRow from '../components/MenuRow.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+
+const title = 'Maple & Crumb — Bakery & Cafe on Birch Street';
+const description =
+  'Warm bread, strong coffee, and a seat by the window. Baked all morning at 214 Birch Street, Cedar Hollow.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BakeryOrCafe',
+  name: 'Maple & Crumb',
+  description,
+  url: 'https://example.com/',
+  telephone: '+1-555-014-2213',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '214 Birch Street',
+    addressLocality: 'Cedar Hollow',
+    addressCountry: 'US',
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '06:30',
+      closes: '15:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Saturday', 'Sunday'],
+      opens: '07:00',
+      closes: '15:00',
+    },
+  ],
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '800' },
+};
+
+const highlights = [
+  { name: 'Butter croissant', note: 'Laminated Friday through Sunday', price: '3.75' },
+  { name: 'Cinnamon roll', note: 'Brown butter icing', price: '4.25' },
+  { name: 'Egg and cheddar on a croissant', price: '8.75' },
+  { name: 'Turkey and swiss on sourdough', price: '11.50' },
+  { name: 'Buttermilk pancakes', note: 'With maple butter, until 11', price: '11.00' },
+  { name: 'Drip coffee', note: 'Refill included', price: '2.75' },
+];
+
+const reviews = [
+  {
+    quote:
+      'We came for the cinnamon roll and stayed two hours. Nora had our order by the second visit.',
+    name: 'Dana R.',
+  },
+  {
+    quote:
+      'The sourdough crackles when you cut it. I buy a loaf every Saturday and it never makes it home.',
+    name: 'Marcus T.',
+  },
+  {
+    quote: 'Good coffee, which is rare in a bakery. The breakfast sandwich on the croissant is the move.',
+    name: 'Priya S.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__media">
+      <img
+        src="/maple-crumb/images/hero-food.jpg"
+        alt="Fresh croissants and a cinnamon roll on the counter at Maple & Crumb"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="wrap">
+      <div class="hero__card" data-reveal>
+        <p class="eyebrow">Bakery and cafe on Birch Street</p>
+        <h1>Warm bread, strong coffee, and a seat by the window.</h1>
+        <p class="hero__sub">
+          Maple &amp; Crumb bakes in small batches all morning, so what's in the case at 8am is what
+          came out of the oven at 7.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn-primary" href="/maple-crumb/menu/">See the full menu</a>
+          <a class="btn btn-secondary" href="tel:+15550142213">Call (555) 014-2213</a>
+        </div>
+        <p class="badge hero__badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"
+            ></path>
+          </svg>
+          4.9 · 800+ Google reviews
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <div class="trust">
+    <div class="wrap trust__inner">
+      <p><strong>Open today</strong> 6:30a–3p</p>
+      <p><strong>Find us</strong> 214 Birch Street, Cedar Hollow</p>
+      <p><strong>Rated</strong> 4.9 from 800+ reviews</p>
+    </div>
+  </div>
+
+  <!-- Menu highlights -->
+  <section class="section" aria-labelledby="highlights-title">
+    <div class="wrap highlights">
+      <div>
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">The case this morning</p>
+          <h2 id="highlights-title">What's usually in the case</h2>
+          <p>A few things people come back for. The full menu has the rest.</p>
+        </div>
+        <ul class="menu-list" data-reveal-group>
+          {highlights.map((item) => <MenuRow {...item} />)}
+        </ul>
+        <p class="highlights__more" data-reveal>
+          <a class="link" href="/maple-crumb/menu/">See the full menu →</a>
+        </p>
+      </div>
+      <div class="highlights__photos" data-reveal>
+        <img
+          src="/maple-crumb/images/croissant.jpg"
+          alt="A butter croissant on a ceramic plate"
+          width="800"
+          height="1000"
+          loading="lazy"
+        />
+        <img
+          src="/maple-crumb/images/sourdough.jpg"
+          alt="Sourdough loaves cooling on a rack"
+          width="800"
+          height="1000"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Weekly special -->
+  <section class="special" aria-labelledby="special-title">
+    <div class="wrap special__inner">
+      <div data-reveal>
+        <p class="eyebrow">This week at the counter</p>
+        <h2 id="special-title">Apple galette with brown butter cream</h2>
+        <p class="lede">
+          Slice 6.75, whole 24. Baking it through Sunday, then it's gone.
+        </p>
+        <div class="special__actions">
+          <a class="btn btn-primary" href="tel:+15550142213">Reserve one by phone</a>
+          <a class="btn btn-secondary" href="/maple-crumb/menu/">See the menu</a>
+        </div>
+      </div>
+      <img
+        class="special__photo"
+        src="/maple-crumb/images/special.jpg"
+        alt="A slice of seasonal cake with coffee at Maple & Crumb"
+        width="800"
+        height="1000"
+        loading="lazy"
+        data-reveal
+      />
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="section" aria-labelledby="story-title">
+    <div class="wrap story">
+      <figure data-reveal>
+        <img
+          src="/maple-crumb/images/owner.jpg"
+          alt="Nora Whitfield behind the counter at Maple & Crumb"
+          width="800"
+          height="1067"
+          loading="lazy"
+        />
+        <figcaption>Nora Whitfield, owner</figcaption>
+      </figure>
+      <div data-reveal>
+        <div class="section-head">
+          <p class="eyebrow">Our story</p>
+          <h2 id="story-title">Eight years on Birch Street</h2>
+        </div>
+        <p>
+          Nora Whitfield opened Maple &amp; Crumb in 2018 with one deck oven and a lease nobody else
+          wanted. We still mix by hand, proof overnight, and sell out of most things before closing.
+        </p>
+        <p>
+          If you want a loaf reserved, call before 4pm the day before. If you want a table on a
+          Saturday, come before nine.
+        </p>
+        <a class="link" href="/maple-crumb/about/">Read the full story →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Reviews</p>
+        <h2 id="reviews-title">What people say after the second visit</h2>
+        <p class="small muted">Sample reviews shown for this demo.</p>
+      </div>
+      <div class="reviews__grid" data-reveal-group>
+        {reviews.map((review) => <ReviewCard {...review} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours + location -->
+  <section class="section find" aria-labelledby="find-title">
+    <div class="wrap find__grid">
+      <div data-reveal>
+        <div class="section-head">
+          <p class="eyebrow">Hours and location</p>
+          <h2 id="find-title">Find us</h2>
+        </div>
+        <table class="hours">
+          <tbody>
+            <tr><th scope="row">Monday–Friday</th><td>6:30a–3p</td></tr>
+            <tr><th scope="row">Saturday–Sunday</th><td>7a–3p</td></tr>
+            <tr><th scope="row">Kitchen</th><td>Closes 30 min before we do</td></tr>
+          </tbody>
+        </table>
+        <p class="find__address">
+          214 Birch Street<br />
+          Cedar Hollow
+        </p>
+        <div class="find__actions">
+          <a
+            class="btn btn-primary"
+            href="https://www.google.com/maps/search/?api=1&query=214+Birch+Street+Cedar+Hollow"
+            target="_blank"
+            rel="noopener">Get directions</a
+          >
+          <a class="btn btn-secondary" href="tel:+15550142213">Call (555) 014-2213</a>
+        </div>
+      </div>
+      <div class="find__map" data-reveal>
+        <iframe
+          title="Map showing 214 Birch Street, Cedar Hollow"
+          src="https://maps.google.com/maps?q=214%20Birch%20Street&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="wrap cta-band__inner" data-reveal>
+      <div>
+        <h2 id="cta-title">Rather just call?</h2>
+        <p>
+          Orders, a table for a group, or a loaf to hold: (555) 014-2213. Or send a note and we reply
+          within one business day.
+        </p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn-onaccent" href="tel:+15550142213">Call now</a>
+        <a class="btn btn-onaccent-outline" href="/maple-crumb/contact/">Send a request</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+  }
+
+  .hero__media img {
+    width: 100%;
+    height: clamp(320px, 58vh, 620px);
+    object-fit: cover;
+  }
+
+  .hero__card {
+    position: relative;
+    margin-top: clamp(-72px, -8vw, -48px);
+    margin-bottom: var(--space-7);
+    max-width: 46rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: clamp(var(--space-5), 4vw, var(--space-7));
+  }
+
+  .hero__card h1 {
+    font-size: var(--step-5);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-top: var(--space-3);
+  }
+
+  .hero__sub {
+    margin-top: var(--space-4);
+    color: var(--color-muted);
+    max-width: 34rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .hero__badge {
+    margin-top: var(--space-5);
+  }
+
+  .trust {
+    border-block: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .trust__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-7);
+    padding-block: var(--space-4);
+    font-size: var(--step--1);
+  }
+
+  .trust__inner strong {
+    font-weight: 700;
+    margin-right: var(--space-2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+  }
+
+  .highlights {
+    display: grid;
+    gap: var(--space-7);
+    grid-template-columns: 1fr;
+  }
+
+  .highlights__more {
+    margin-top: var(--space-5);
+  }
+
+  .highlights__photos {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .highlights__photos img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .highlights__photos img:last-child {
+    width: 78%;
+    justify-self: end;
+    margin-top: calc(-1 * var(--space-8));
+    border: 6px solid var(--color-bg);
+  }
+
+  @media (min-width: 900px) {
+    .highlights {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: start;
+    }
+  }
+
+  .special {
+    background: var(--color-surface);
+    border-block: 1px solid var(--color-border);
+    padding-block: clamp(var(--space-8), 10vw, var(--space-10));
+  }
+
+  .special__inner {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .special h2 {
+    font-size: var(--step-4);
+    margin-top: var(--space-3);
+  }
+
+  .special__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .special__photo {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+    justify-self: start;
+  }
+
+  @media (min-width: 900px) {
+    .special__inner {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: var(--space-9);
+    }
+
+    .special__photo {
+      justify-self: end;
+    }
+  }
+
+  .story {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .story figure img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .story figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--step--1);
+    color: var(--color-muted);
+  }
+
+  .story p {
+    margin-bottom: var(--space-4);
+    max-width: 34rem;
+  }
+
+  @media (min-width: 900px) {
+    .story {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--space-9);
+    }
+  }
+
+  .reviews {
+    background: var(--color-surface);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .reviews__grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 760px) {
+    .reviews__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .find__grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .hours {
+    width: 100%;
+    max-width: 26rem;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hours th,
+  .hours td {
+    text-align: left;
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 400;
+  }
+
+  .hours th {
+    font-weight: 500;
+  }
+
+  .hours td {
+    text-align: right;
+  }
+
+  .find__address {
+    margin-top: var(--space-5);
+  }
+
+  .find__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .find__map iframe {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    filter: saturate(0.9);
+  }
+
+  @media (min-width: 900px) {
+    .find__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-9);
+    }
+  }
+
+  .cta-band {
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+    padding-block: clamp(var(--space-8), 9vw, var(--space-9));
+  }
+
+  .cta-band__inner {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .cta-band h2 {
+    font-size: var(--step-4);
+    color: inherit;
+  }
+
+  .cta-band p {
+    margin-top: var(--space-3);
+    max-width: 34rem;
+    opacity: 0.92;
+  }
+
+  .cta-band__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .btn-onaccent {
+    background: var(--color-accent-fg);
+    color: var(--color-accent);
+  }
+
+  .btn-onaccent:hover {
+    filter: brightness(0.94);
+  }
+
+  .btn-onaccent-outline {
+    border-color: var(--color-accent-fg);
+    color: var(--color-accent-fg);
+    background: transparent;
+  }
+
+  .btn-onaccent-outline:hover {
+    background: color-mix(in srgb, var(--color-accent-fg) 16%, transparent);
+  }
+
+  @media (min-width: 900px) {
+    .cta-band__inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      justify-items: end;
+    }
+
+    .cta-band__actions {
+      justify-content: flex-end;
+    }
+  }
+</style>

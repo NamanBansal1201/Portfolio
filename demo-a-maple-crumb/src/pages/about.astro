@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+
+const title = 'Our Story — Maple & Crumb';
+const description =
+  'Nora Whitfield has baked at 214 Birch Street since 2018. How we mix, proof and sell out by closing.';
+
+const steps = [
+  {
+    title: 'Mixed at 4am',
+    body: 'Dough goes in the mixer before the streetlights go off, so the counter opens with things that came out of the oven that morning.',
+  },
+  {
+    title: 'Flour from two mills',
+    body: 'Our bread flour comes from a mill two hours north. Everything else that can come from within the county does.',
+  },
+  {
+    title: "Sold until it's gone",
+    body: "We don't hold food back for tomorrow. What's left at 2:30 goes to the shelter on Third.",
+  },
+];
+
+const reviews = [
+  {
+    quote:
+      'The sourdough crackles when you cut it. I buy a loaf every Saturday and it never makes it home.',
+    name: 'Marcus T.',
+  },
+  {
+    quote:
+      'We came for the cinnamon roll and stayed two hours. Nora had our order by the second visit.',
+    name: 'Dana R.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Page header -->
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="page-head" data-reveal>
+        <p class="eyebrow">Our story</p>
+        <h1>Eight years on Birch Street</h1>
+        <p class="page-head__sub">
+          One oven, one street, and a line that moves because we know your order.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Owner block -->
+  <section class="section owner-section" aria-label="From the owner">
+    <div class="wrap owner">
+      <figure data-reveal>
+        <img
+          src="/maple-crumb/images/owner.jpg"
+          alt="Nora Whitfield behind the counter at Maple & Crumb"
+          width="800"
+          height="1067"
+          loading="lazy"
+        />
+        <figcaption>Nora Whitfield, owner</figcaption>
+      </figure>
+      <div data-reveal>
+        <p>
+          I took the lease at 214 Birch Street in 2018 because the oven worked and the rent didn't
+          scare me. The first year I baked everything myself and closed when I ran out.
+        </p>
+        <p>
+          We're four people now. We still mix by hand, proof overnight, and bake through the morning.
+          Most days we sell out of croissants before two, so call if you need a dozen for a meeting.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How we bake -->
+  <section class="section" aria-labelledby="bake-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="bake-title">How we bake</h2>
+      </div>
+      <ol class="steps" data-reveal-group>
+        {
+          steps.map((step, i) => (
+            <li class="step" data-reveal>
+              <span class="step__num" aria-hidden="true">{i + 1}</span>
+              <div class="step__body">
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section reviews" aria-labelledby="about-reviews-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Reviews</p>
+        <h2 id="about-reviews-title">What people say after the second visit</h2>
+        <p class="small muted">Sample reviews shown for this demo.</p>
+      </div>
+      <div class="reviews__grid" data-reveal-group>
+        {reviews.map((review) => <ReviewCard {...review} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="wrap cta-band__inner" data-reveal>
+      <div>
+        <h2 id="cta-title">Come see us</h2>
+        <p>214 Birch Street, open from 6:30 on weekdays.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a
+          class="btn btn-onaccent"
+          href="https://www.google.com/maps/search/?api=1&query=214+Birch+Street+Cedar+Hollow"
+          target="_blank"
+          rel="noopener">Get directions</a
+        >
+        <a class="btn btn-onaccent-outline" href="tel:+15550142213">Call (555) 014-2213</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    max-width: 46rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: clamp(var(--space-5), 4vw, var(--space-7));
+  }
+
+  .page-head h1 {
+    font-size: var(--step-4);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-top: var(--space-3);
+  }
+
+  .page-head__sub {
+    margin-top: var(--space-4);
+    color: var(--color-muted);
+    max-width: 34rem;
+  }
+
+  .owner-section {
+    padding-top: 0;
+  }
+
+  .owner {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .owner figure img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .owner figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--step--1);
+    color: var(--color-muted);
+  }
+
+  .owner p {
+    margin-bottom: var(--space-4);
+    max-width: 34rem;
+  }
+
+  .owner p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 900px) {
+    .owner {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--space-9);
+    }
+  }
+
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 52rem;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .step__num {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step h3 {
+    font-size: var(--step-2);
+  }
+
+  .step p {
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+    max-width: 40rem;
+  }
+
+  .reviews {
+    background: var(--color-surface);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .reviews__grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 760px) {
+    .reviews__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .cta-band {
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+    padding-block: clamp(var(--space-8), 9vw, var(--space-9));
+  }
+
+  .cta-band__inner {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .cta-band h2 {
+    font-size: var(--step-4);
+    color: inherit;
+  }
+
+  .cta-band p {
+    margin-top: var(--space-3);
+    max-width: 34rem;
+    opacity: 0.92;
+  }
+
+  .cta-band__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .btn-onaccent {
+    background: var(--color-accent-fg);
+    color: var(--color-accent);
+  }
+
+  .btn-onaccent:hover {
+    filter: brightness(0.94);
+  }
+
+  .btn-onaccent-outline {
+    border-color: var(--color-accent-fg);
+    color: var(--color-accent-fg);
+    background: transparent;
+  }
+
+  .btn-onaccent-outline:hover {
+    background: color-mix(in srgb, var(--color-accent-fg) 16%, transparent);
+  }
+
+  @media (min-width: 900px) {
+    .cta-band__inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      justify-items: end;
+    }
+
+    .cta-band__actions {
+      justify-content: flex-end;
+    }
+  }
+</style>

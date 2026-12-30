@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Page not found — Maple & Crumb';
+const description = "That page isn't on the menu. See what's baking at Maple & Crumb.";
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section notfound">
+    <div class="wrap notfound__inner" data-reveal>
+      <h1>That page isn't on the menu.</h1>
+      <p class="lede">The link may be old. The menu and the door are still open.</p>
+      <div class="notfound__actions">
+        <a class="btn btn-primary" href="/maple-crumb/menu/">See the menu</a>
+        <a class="btn btn-secondary" href="tel:+15550142213">Call (555) 014-2213</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    display: flex;
+    align-items: center;
+    min-height: 60vh;
+  }
+
+  .notfound__inner {
+    max-width: 40rem;
+  }
+
+  .notfound h1 {
+    font-size: var(--step-4);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    border-top: 3px solid var(--color-accent);
+    padding-top: var(--space-4);
+  }
+
+  .notfound .lede {
+    margin-top: var(--space-4);
+  }
+
+  .notfound__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+</style>

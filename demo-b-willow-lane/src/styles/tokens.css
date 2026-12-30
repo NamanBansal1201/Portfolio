@@ -1,0 +1,69 @@
+/* tokens.css — projection of DESIGN.md (single source of truth) */
+
+:root {
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Jost", system-ui, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.375rem;
+  --step-2: 1.75rem;
+  --step-3: clamp(1.875rem, 1.5rem + 1.6vw, 3.25rem);
+  --step-4: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --step-5: clamp(3rem, 2rem + 4.5vw, 6.5rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 160px;
+
+  --radius: 2px;
+  --radius-pill: 999px;
+  --shadow-float: 0 8px 24px rgb(31 27 26 / 0.16);
+
+  --color-bg: #f0ebe6;
+  --color-surface: #faf7f4;
+  --color-fg: #1f1b1a;
+  --color-muted: #6f6661;
+  --color-border: #ddd5ce;
+  --color-accent: #5c2e48;
+  --color-accent-fg: #fbf8f6;
+  --color-accent-soft: #e9d8de;
+  --color-accent-hover: #6e3a57;
+  --color-success: #4c6b4f;
+  --color-warning: #b08430;
+  --color-error: #8e2f3f;
+
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --wrap: 1180px;
+  --gutter: clamp(20px, 4vw, 32px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #191514;
+    --color-surface: #211c1b;
+    --color-fg: #ede6e1;
+    --color-muted: #a79c96;
+    --color-border: #342d2b;
+    --color-accent: #c990b2;
+    --color-accent-fg: #191514;
+    --color-accent-soft: #2e2429;
+    --color-accent-hover: #d9a9c4;
+    --color-success: #93b596;
+    --color-warning: #d9b070;
+    --color-error: #e39aa4;
+    --shadow-float: 0 8px 24px rgb(0 0 0 / 0.4);
+  }
+}

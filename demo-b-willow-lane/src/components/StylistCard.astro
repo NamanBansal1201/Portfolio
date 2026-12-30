@@ -1,0 +1,23 @@
+---
+interface Props {
+  image: string;
+  alt: string;
+  name: string;
+  meta: string;
+  bio: string;
+  quote: string;
+  books: string;
+}
+const { image, alt, name, meta, bio, quote, books } = Astro.props;
+---
+
+<article class="stylist">
+  <img src={image} alt={alt} width="800" height="1067" loading="lazy" />
+  <div>
+    <p class="stylist__meta">{meta}</p>
+    <h3>{name}</h3>
+    <p>{bio}</p>
+    <p class="stylist__quote">“{quote}”</p>
+    <p class="small muted">Books for: {books}</p>
+  </div>
+</article>

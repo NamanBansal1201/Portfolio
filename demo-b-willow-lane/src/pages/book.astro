@@ -1,0 +1,425 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Book an Appointment — Willow Lane Salon';
+const description = 'Send the service and a day that suits you. We text back within one business day.';
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Page header -->
+  <section class="section--tight head-section">
+    <div class="wrap">
+      <div class="page-head" data-reveal>
+        <p class="eyebrow">Booking</p>
+        <h1>Book an appointment</h1>
+        <p class="page-head__sub">
+          Send the service you want and a day that suits you. We text you back within one business
+          day to confirm the time.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking form + call block -->
+  <section class="section" aria-label="Booking form">
+    <div class="wrap book-grid">
+      <div data-reveal>
+        <div class="form-panel">
+          <!-- PLACEHOLDER ENDPOINT: replace FORM_ENDPOINT below with the real form service URL (e.g. Formspree) -->
+          <form class="form" id="booking-form" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                aria-describedby="name-error"
+              />
+              <p class="error" id="name-error" hidden>Enter your name.</p>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                required
+                aria-describedby="phone-hint phone-error"
+              />
+              <p class="hint" id="phone-hint">Where we'll text you back</p>
+              <p class="error" id="phone-error" hidden>Enter a phone number we can reach.</p>
+            </div>
+
+            <div class="field">
+              <label for="service">Service</label>
+              <select id="service" name="service" required aria-describedby="service-error">
+                <option value="">Choose a service</option>
+                <option value="Cut and style">Cut and style</option>
+                <option value="Colour">Colour</option>
+                <option value="Balayage">Balayage</option>
+                <option value="Highlights">Highlights</option>
+                <option value="Treatment">Treatment</option>
+                <option value="Not sure, advise me">Not sure, advise me</option>
+              </select>
+              <p class="error" id="service-error" hidden>Choose a service.</p>
+            </div>
+
+            <div class="field">
+              <label for="day">Preferred day</label>
+              <input id="day" name="day" type="date" />
+            </div>
+
+            <div class="field">
+              <label for="notes">Anything we should know?</label>
+              <textarea id="notes" name="notes" rows="4" aria-describedby="notes-hint"></textarea>
+              <p class="hint" id="notes-hint">Hair history, a photo you're bringing, the stylist you want.</p>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">Request my appointment</button>
+          </form>
+
+          <div class="form-success" id="booking-success" hidden tabindex="-1" role="status">
+            <p>Request received. We'll text you back within one business day to confirm.</p>
+            <button class="btn btn-secondary" type="button" id="booking-reset">Send another</button>
+          </div>
+
+          <div class="form-fail" id="booking-error" hidden role="alert">
+            <p>That didn't send. Call (555) 014-8870 and we'll book you over the phone.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="call-block" data-reveal>
+        <div class="section-head">
+          <p class="eyebrow">Call</p>
+          <h2>Faster by phone</h2>
+        </div>
+        <a class="call-block__number" href="tel:+15550148870">(555) 014-8870</a>
+        <p class="small muted">Tue–Fri 9a–7p · Sat 9a–4p · Sun–Mon closed</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Hours + location -->
+  <section class="section find" aria-labelledby="find-title">
+    <div class="wrap find__grid">
+      <div data-reveal>
+        <div class="section-head">
+          <p class="eyebrow">Hours and location</p>
+          <h2 id="find-title">Find us</h2>
+        </div>
+        <table class="hours">
+          <tbody>
+            <tr><th scope="row">Tuesday–Friday</th><td>9a–7p</td></tr>
+            <tr><th scope="row">Saturday</th><td>9a–4p</td></tr>
+            <tr><th scope="row">Sunday–Monday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+        <p class="find__address">
+          31 Willow Lane<br />
+          Cedar Hollow
+        </p>
+        <div class="find__actions">
+          <a
+            class="btn btn-primary"
+            href="https://www.google.com/maps/search/?api=1&query=31+Willow+Lane+Cedar+Hollow"
+            target="_blank"
+            rel="noopener">Get directions</a
+          >
+          <a class="btn btn-secondary" href="tel:+15550148870">Call (555) 014-8870</a>
+        </div>
+      </div>
+      <div class="find__map" data-reveal>
+        <iframe
+          title="Map showing 31 Willow Lane, Cedar Hollow"
+          src="https://maps.google.com/maps?q=31%20Willow%20Lane&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <div class="wrap" data-reveal>
+      <p class="book__note small muted">
+        Requests aren't confirmed until we text back. Walk-ins welcome if a chair is free.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // PLACEHOLDER ENDPOINT: replace FORM_ENDPOINT below with the real form service URL (e.g. Formspree)
+  const FORM_ENDPOINT = '';
+
+  const form = document.querySelector<HTMLFormElement>('#booking-form');
+  const successPanel = document.querySelector<HTMLElement>('#booking-success');
+  const failPanel = document.querySelector<HTMLElement>('#booking-error');
+  const resetButton = document.querySelector<HTMLButtonElement>('#booking-reset');
+
+  if (form && successPanel && failPanel && resetButton) {
+    type Field = {
+      input: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+      error: HTMLElement | null;
+      hintId: string | null;
+    };
+
+    const requiredFields: Field[] = [
+      {
+        input: form.querySelector<HTMLInputElement>('#name'),
+        error: form.querySelector<HTMLElement>('#name-error'),
+        hintId: null,
+      },
+      {
+        input: form.querySelector<HTMLInputElement>('#phone'),
+        error: form.querySelector<HTMLElement>('#phone-error'),
+        hintId: 'phone-hint',
+      },
+      {
+        input: form.querySelector<HTMLSelectElement>('#service'),
+        error: form.querySelector<HTMLElement>('#service-error'),
+        hintId: null,
+      },
+    ];
+
+    const describedBy = (field: Field, withError: boolean) => {
+      const ids: string[] = [];
+      if (field.hintId) ids.push(field.hintId);
+      if (withError && field.error?.id) ids.push(field.error.id);
+      return ids.join(' ');
+    };
+
+    const hasValue = (field: Field) => {
+      if (!field.input) return false;
+      if (field.input instanceof HTMLSelectElement) return field.input.value !== '';
+      return field.input.value.trim() !== '';
+    };
+
+    const clearField = (field: Field) => {
+      if (!field.input || !field.error) return;
+      field.input.removeAttribute('aria-invalid');
+      field.error.hidden = true;
+      const ids = describedBy(field, false);
+      if (ids) field.input.setAttribute('aria-describedby', ids);
+      else field.input.removeAttribute('aria-describedby');
+    };
+
+    const showField = (field: Field) => {
+      if (!field.input || !field.error) return;
+      field.input.setAttribute('aria-invalid', 'true');
+      field.error.hidden = false;
+      field.input.setAttribute('aria-describedby', describedBy(field, true));
+    };
+
+    requiredFields.forEach((field) => {
+      if (!field.input) return;
+      const handler = () => {
+        if (hasValue(field)) clearField(field);
+      };
+      field.input.addEventListener('input', handler);
+      field.input.addEventListener('change', handler);
+    });
+
+    const showSuccess = () => {
+      form!.hidden = true;
+      successPanel!.hidden = false;
+      successPanel!.focus();
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      let firstInvalid: Field | null = null;
+      for (const field of requiredFields) {
+        if (hasValue(field)) {
+          clearField(field);
+        } else {
+          showField(field);
+          if (!firstInvalid) firstInvalid = field;
+        }
+      }
+
+      if (firstInvalid) {
+        firstInvalid.input?.focus();
+        return;
+      }
+
+      failPanel!.hidden = true;
+
+      // Demo mode: no endpoint set yet, so confirm locally.
+      if (!FORM_ENDPOINT) {
+        showSuccess();
+        return;
+      }
+
+      try {
+        const response = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        if (response.ok) showSuccess();
+        else failPanel!.hidden = false;
+      } catch {
+        failPanel!.hidden = false;
+      }
+    });
+
+    resetButton.addEventListener('click', () => {
+      form.reset();
+      requiredFields.forEach(clearField);
+      failPanel!.hidden = true;
+      successPanel!.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLInputElement>('#name')?.focus();
+    });
+  }
+</script>
+
+<style>
+  .head-section {
+    padding-block: clamp(var(--space-7), 7vw, var(--space-9)) 0;
+  }
+
+  /* The global .form / .form-success rules set display, which would beat the
+     UA [hidden] rule — keep hidden panels actually hidden. */
+  #booking-form[hidden],
+  #booking-success[hidden],
+  #booking-error[hidden] {
+    display: none;
+  }
+
+  .page-head {
+    max-width: 52rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: clamp(var(--space-5), 4vw, var(--space-7));
+  }
+
+  .page-head h1 {
+    font-size: var(--step-5);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    margin-top: var(--space-3);
+  }
+
+  .page-head__sub {
+    margin-top: var(--space-4);
+    color: var(--color-muted);
+    max-width: 40rem;
+  }
+
+  .book-grid {
+    display: grid;
+    gap: clamp(var(--space-7), 7vw, var(--space-9));
+  }
+
+  .call-block {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: clamp(var(--space-5), 4vw, var(--space-7));
+    align-self: start;
+  }
+
+  .call-block .section-head {
+    margin-bottom: var(--space-4);
+  }
+
+  .call-block__number {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    line-height: 1.1;
+    color: var(--color-accent);
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 600px) {
+    .call-block__number {
+      font-size: var(--step-4);
+    }
+  }
+
+  .call-block__number:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .call-block .small {
+    margin-top: var(--space-4);
+  }
+
+  .form-fail {
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-error);
+  }
+
+  .find {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .find__grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .hours {
+    width: 100%;
+    max-width: 26rem;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hours th,
+  .hours td {
+    text-align: left;
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 300;
+  }
+
+  .hours td {
+    text-align: right;
+  }
+
+  .find__address {
+    margin-top: var(--space-5);
+  }
+
+  .find__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .find__map iframe {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    filter: saturate(0.9);
+  }
+
+  .book__note {
+    margin-top: var(--space-7);
+    max-width: 44rem;
+  }
+
+  @media (min-width: 900px) {
+    .book-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-9);
+    }
+
+    .find__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-9);
+    }
+  }
+</style>

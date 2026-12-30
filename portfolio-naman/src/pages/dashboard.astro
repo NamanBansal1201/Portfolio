@@ -1,0 +1,820 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Enquiry Dashboard (demo) — Naman';
+const description =
+  'What the care-plan enquiry dashboard looks like: leads, sources, response times. Demo data.';
+
+// Seeded demo fixture — two identical weekday spans, week before vs this week.
+const days = [
+  { d: 'T', v: 1, week: 'prev' },
+  { d: 'F', v: 0, week: 'prev' },
+  { d: 'S', v: 2, week: 'prev' },
+  { d: 'S', v: 1, week: 'prev' },
+  { d: 'M', v: 2, week: 'prev' },
+  { d: 'T', v: 1, week: 'prev' },
+  { d: 'W', v: 1, week: 'prev' },
+  { d: 'T', v: 2, week: 'now' },
+  { d: 'F', v: 1, week: 'now' },
+  { d: 'S', v: 3, week: 'now' },
+  { d: 'S', v: 1, week: 'now' },
+  { d: 'M', v: 2, week: 'now' },
+  { d: 'T', v: 1, week: 'now' },
+  { d: 'W', v: 2, week: 'now' },
+];
+const max = 3;
+
+const sources = [
+  { name: 'Google search', n: 6 },
+  { name: 'Direct', n: 4 },
+  { name: 'Referral', n: 2 },
+];
+
+const leads = [
+  {
+    name: 'Dana R. — cafe',
+    need: 'Free mockup request',
+    source: 'Google search',
+    got: 'Today, 9:14a',
+    status: 'new',
+    reply: '—',
+  },
+  {
+    name: 'Marcus T. — barbershop',
+    need: 'Price list page',
+    source: 'Direct',
+    got: 'Today, 8:02a',
+    status: 'new',
+    reply: '—',
+  },
+  {
+    name: 'Priya S. — salon',
+    need: 'Full site rebuild',
+    source: 'Google search',
+    got: 'Yesterday, 4:41p',
+    status: 'replied',
+    reply: '2h 05m',
+  },
+  {
+    name: 'Tom & Elsie — bakery',
+    need: 'Free mockup request',
+    source: 'Referral',
+    got: 'Yesterday, 11:20a',
+    status: 'booked',
+    reply: '45m',
+  },
+  {
+    name: 'Jules W. — plumber',
+    need: 'One-page site',
+    source: 'Direct',
+    got: 'Tue, 2:33p',
+    status: 'replied',
+    reply: '5h 10m',
+  },
+  {
+    name: 'Ana G. — vet clinic',
+    need: 'Full site',
+    source: 'Google search',
+    got: 'Mon, 10:07a',
+    status: 'booked',
+    reply: '1h 55m',
+  },
+];
+
+const statusLabel: Record<string, string> = {
+  new: 'New ↑',
+  replied: 'Replied →',
+  booked: 'Booked ✓',
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section dash">
+    <div class="wrap">
+      <header class="dash-head" data-reveal>
+        <p class="eyebrow">Care plan</p>
+        <h1>
+          Enquiry dashboard
+          <span class="tag tag--demo">Demo data</span>
+        </h1>
+        <p class="lede">Sample data showing what the care-plan dashboard looks like.</p>
+        <p class="dash-question">
+          One question the screen answers: “Is the site bringing in enquiries, and which one do I
+          answer now?”
+        </p>
+      </header>
+
+      <!-- stale: numbers stay on screen, with a notice above them -->
+      <div id="dash-stale" data-state="stale" hidden>
+        <div class="state-panel state-panel--stale">
+          <h2>This data is 3 days old</h2>
+          <p>
+            Last updated Monday, 9:14a. The dashboard hasn’t checked in since, so the
+            figures below are the last ones it saw — not today’s.
+          </p>
+          <p class="tag tag--demo">Demo data</p>
+        </div>
+      </div>
+
+      <!-- normal -->
+      <div id="dash-normal" data-state="normal">
+        <div class="kpis" data-reveal-group>
+          <div class="kpi" data-reveal>
+            <p class="kpi__label">Enquiries this week</p>
+            <p class="kpi__value">12</p>
+            <p class="kpi__delta">↑ 4 vs 8 last week</p>
+          </div>
+          <div class="kpi" data-reveal>
+            <p class="kpi__label">Median time to first reply</p>
+            <p class="kpi__value">3h 20m</p>
+            <p class="kpi__delta">Goal: under 1 business day</p>
+          </div>
+          <div class="kpi" data-reveal>
+            <p class="kpi__label">Booked</p>
+            <p class="kpi__value">5 <span class="kpi__of">of 12</span></p>
+            <p class="kpi__delta">42% of this week’s enquiries</p>
+          </div>
+          <div class="kpi kpi--split" data-reveal>
+            <p class="kpi__label">Where they came from</p>
+            <ul class="split">
+              {
+                sources.map((s) => (
+                  <li>
+                    <span>{s.name}</span>
+                    <span class="split__bar" aria-hidden="true">
+                      <i style={`width: ${(s.n / 6) * 100}%`} />
+                    </span>
+                    <span class="split__n">{s.n}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <figure class="chart" data-reveal>
+          <figcaption class="chart__head">
+            <span class="chart__title">Daily enquiries, last 14 days</span>
+            <span class="legend">
+              <span class="legend__item"><i class="swatch swatch--prev" aria-hidden="true"></i>Week before · 8</span>
+              <span class="legend__item"><i class="swatch swatch--now" aria-hidden="true"></i>This week · 12</span>
+            </span>
+          </figcaption>
+          <div
+            class="chart__plot"
+            role="img"
+            aria-label="Bar chart of daily enquiries over the last 14 days. Week before: 1, 0, 2, 1, 2, 1, 1 (8 total). This week: 2, 1, 3, 1, 2, 1, 2 (12 total)."
+          >
+            {
+              days.map((day) => (
+                <div class={`bar bar--${day.week}`}>
+                  <span class="bar__cap">{day.v}</span>
+                  <span class="bar__fill" style={`height: ${Math.max((day.v / max) * 100, 2)}%`} />
+                  <span class="bar__day">{day.d}</span>
+                </div>
+              ))
+            }
+          </div>
+          <div class="chart__axis" aria-hidden="true">
+            <span>Week before</span>
+            <span>This week</span>
+          </div>
+        </figure>
+
+        <div class="table-wrap" data-reveal>
+          <div class="table-head">
+            <h2>Recent enquiries</h2>
+            <span class="tag tag--demo">Demo data</span>
+          </div>
+          <table class="leads">
+            <caption class="sr-only">Demo enquiries with source, status and first reply time</caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Need</th>
+                <th scope="col">Source</th>
+                <th scope="col">Received</th>
+                <th scope="col">Status</th>
+                <th scope="col">First reply</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                leads.map((l) => (
+                  <tr>
+                    <td data-label="Name">
+                      <strong>{l.name}</strong>
+                    </td>
+                    <td data-label="Need">{l.need}</td>
+                    <td data-label="Source">{l.source}</td>
+                    <td data-label="Received">{l.got}</td>
+                    <td data-label="Status">
+                      <span class={`status status--${l.status}`}>{statusLabel[l.status]}</span>
+                    </td>
+                    <td data-label="First reply">{l.reply}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- empty -->
+      <div id="dash-empty" data-state="empty" hidden>
+        <div class="state-panel">
+          <h2>No enquiries yet</h2>
+          <p>
+            Once the site is live, every enquiry lands here with its source and how fast you
+            replied. Nothing to do until then.
+          </p>
+          <p class="tag tag--demo">Demo data</p>
+        </div>
+      </div>
+
+      <!-- loading -->
+      <div id="dash-loading" data-state="loading" hidden>
+        <div class="state-panel state-panel--loading" aria-busy="true">
+          <h2>Loading enquiries…</h2>
+          <div class="skeleton skeleton--bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="skeleton skeleton--row" aria-hidden="true"></div>
+          <div class="skeleton skeleton--row" aria-hidden="true"></div>
+          <div class="skeleton skeleton--row" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- error -->
+      <div id="dash-error" data-state="error" hidden>
+        <div class="state-panel state-panel--error">
+          <h2>Couldn’t load enquiries</h2>
+          <p>The dashboard couldn’t reach the server. Your site is still up — this panel isn’t.</p>
+          <a class="btn btn-secondary" href="./">Try again</a>
+          <p class="tag tag--demo">Demo data</p>
+        </div>
+      </div>
+
+      <!-- tiny: one enquiry, so comparisons and percentages stay off -->
+      <div id="dash-tiny" data-state="tiny" hidden>
+        <div class="state-panel">
+          <h2>One enquiry this week</h2>
+          <p>
+            Small numbers, so the week-on-week comparisons and percentages stay off the
+            screen. One more enquiry next week moves this a long way.
+          </p>
+        </div>
+        <div class="table-wrap">
+          <div class="table-head">
+            <h2>Recent enquiries</h2>
+            <span class="tag tag--demo">Demo data</span>
+          </div>
+          <table class="leads">
+            <caption class="sr-only">A single demo enquiry with source, status and first reply time</caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Need</th>
+                <th scope="col">Source</th>
+                <th scope="col">Received</th>
+                <th scope="col">Status</th>
+                <th scope="col">First reply</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                leads.slice(0, 1).map((l) => (
+                  <tr>
+                    <td data-label="Name">
+                      <strong>{l.name}</strong>
+                    </td>
+                    <td data-label="Need">{l.need}</td>
+                    <td data-label="Source">{l.source}</td>
+                    <td data-label="Received">{l.got}</td>
+                    <td data-label="Status">
+                      <span class={`status status--${l.status}`}>{statusLabel[l.status]}</span>
+                    </td>
+                    <td data-label="First reply">{l.reply}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="state-links small muted">
+        Preview states:
+        <a href="./">Normal</a> ·
+        <a href="?state=empty">Empty</a> ·
+        <a href="?state=loading">Loading</a> ·
+        <a href="?state=stale">Stale</a> ·
+        <a href="?state=tiny">Tiny</a> ·
+        <a href="?state=error">Error</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var state = new URLSearchParams(location.search).get('state');
+    if (!state || !/^(empty|loading|error|stale|tiny)$/.test(state)) return;
+    var normal = document.getElementById('dash-normal');
+    var panel = document.getElementById('dash-' + state);
+    if (state === 'stale') {
+      // stale keeps every number on screen and adds a notice above them
+      if (panel) panel.hidden = false;
+      return;
+    }
+    if (normal) normal.hidden = true;
+    if (panel) panel.hidden = false;
+  })();
+</script>
+
+<style>
+  .dash {
+    padding-top: clamp(var(--space-7), 8vw, var(--space-8));
+  }
+
+  .dash-head h1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--step-4);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-top: var(--space-3);
+  }
+
+  .dash-question {
+    margin-top: var(--space-4);
+    padding-left: var(--space-4);
+    border-left: 3px solid var(--color-accent);
+    color: var(--color-muted);
+    font-size: var(--step--1);
+    max-width: 56ch;
+  }
+
+  /* ---------- KPI row ---------- */
+  .kpis {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+  }
+
+  @media (min-width: 640px) {
+    .kpis {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .kpis {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .kpi {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .kpi__label {
+    font-size: var(--step--1);
+    color: var(--color-muted);
+  }
+
+  .kpi__value {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kpi__of {
+    font-size: var(--step-1);
+    font-weight: 700;
+    color: var(--color-muted);
+  }
+
+  .kpi__delta {
+    font-size: var(--step--1);
+    color: var(--color-success);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .kpi__delta {
+      color: var(--color-sage);
+    }
+  }
+
+  /* source split */
+  .split {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-1) 0 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .split li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(40px, 90px) auto;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--step--1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .split__bar {
+    height: 8px;
+    background: color-mix(in srgb, var(--color-border) 70%, transparent);
+    display: block;
+  }
+
+  .split__bar i {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+  }
+
+  .split__n {
+    font-weight: 500;
+    min-width: 1.5ch;
+    text-align: right;
+  }
+
+  /* ---------- chart ---------- */
+  .chart {
+    margin: var(--space-6) 0 0;
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  .chart__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .chart__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+  }
+
+  .legend {
+    display: flex;
+    gap: var(--space-4);
+    font-size: var(--step--1);
+    color: var(--color-muted);
+  }
+
+  .legend__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .swatch {
+    width: 12px;
+    height: 12px;
+    display: inline-block;
+  }
+
+  .swatch--prev {
+    background: color-mix(in srgb, var(--color-muted) 35%, transparent);
+    border: 1px solid var(--color-border);
+  }
+
+  .swatch--now {
+    background: var(--color-accent);
+  }
+
+  .chart__plot {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(4px, 1vw, 10px);
+    height: 180px;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-5);
+  }
+
+  .bar {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-1);
+    position: relative;
+  }
+
+  /* divider between the two weeks */
+  .bar--now:nth-of-type(8) {
+    border-left: 1px dashed var(--color-border);
+  }
+
+  .bar__cap {
+    font-size: 0.6875rem;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bar__fill {
+    width: 100%;
+    max-width: 34px;
+    background: color-mix(in srgb, var(--color-muted) 35%, transparent);
+    border: 1px solid var(--color-border);
+    border-bottom: none;
+  }
+
+  .bar--now .bar__fill {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .bar__day {
+    position: absolute;
+    bottom: calc(-1 * var(--space-5));
+    font-size: 0.6875rem;
+    color: var(--color-muted);
+  }
+
+  .chart__axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.6875rem;
+    color: var(--color-muted);
+    margin-top: var(--space-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ---------- leads table ---------- */
+  .table-wrap {
+    margin-top: var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  .table-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .table-head h2 {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+
+  .leads {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+  }
+
+  .leads th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.6875rem;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .leads td {
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+
+  .leads tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .leads strong {
+    font-weight: 500;
+    color: var(--color-fg);
+  }
+
+  /* status chips: word + arrow + color, never color alone */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px var(--space-3);
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+
+  .status--new {
+    color: var(--color-accent-ink);
+    background: color-mix(in srgb, var(--color-accent) 13%, transparent);
+    border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
+
+  .status--replied {
+    color: var(--color-sage-deep);
+    background: color-mix(in srgb, var(--color-sage) 22%, transparent);
+    border-color: color-mix(in srgb, var(--color-sage) 55%, transparent);
+  }
+
+  .status--booked {
+    color: #14100c;
+    background: var(--color-butter);
+    border-color: var(--color-butter);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .status--replied {
+      color: var(--color-sage);
+    }
+  }
+
+  /* stacked cards under 720px */
+  @media (max-width: 719px) {
+    .leads thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .leads tbody tr {
+      display: block;
+      padding: var(--space-4);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .leads tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .leads td {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-4);
+      padding: var(--space-1) 0;
+      border: none;
+      text-align: right;
+    }
+
+    .leads td::before {
+      content: attr(data-label);
+      color: var(--color-muted);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .leads td:first-child {
+      padding-bottom: var(--space-3);
+      text-align: left;
+    }
+
+    .leads td:first-child::before {
+      display: none;
+    }
+  }
+
+  /* ---------- state panels ---------- */
+  .state-panel {
+    margin-top: var(--space-7);
+    padding: clamp(var(--space-6), 6vw, var(--space-8));
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+  }
+
+  .state-panel h2 {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .state-panel p {
+    color: var(--color-muted);
+    max-width: 46ch;
+  }
+
+  .state-panel--error {
+    border-color: color-mix(in srgb, var(--color-error) 50%, var(--color-border));
+  }
+
+  .state-panel--error h2 {
+    color: var(--color-error);
+  }
+
+  .state-panel--stale {
+    margin-top: var(--space-5);
+    text-align: left;
+    justify-items: start;
+    background: color-mix(in srgb, var(--color-warning) 10%, var(--color-surface));
+    border-color: color-mix(in srgb, var(--color-warning) 55%, var(--color-border));
+  }
+
+  .state-panel--stale h2 {
+    font-size: var(--step-2);
+    color: var(--color-fg);
+  }
+
+  .state-panel--stale p {
+    max-width: 62ch;
+  }
+
+  /* loading skeleton */
+  .skeleton {
+    background: color-mix(in srgb, var(--color-muted) 14%, transparent);
+    animation: pulse 1.2s var(--ease-out) infinite alternate;
+  }
+
+  .skeleton--bars {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-3);
+    height: 120px;
+    width: min(320px, 100%);
+    padding: var(--space-3);
+    background: none;
+  }
+
+  .skeleton--bars i {
+    flex: 1;
+    background: color-mix(in srgb, var(--color-muted) 14%, transparent);
+    animation: pulse 1.2s var(--ease-out) infinite alternate;
+  }
+
+  .skeleton--bars i:nth-child(1) { height: 40%; }
+  .skeleton--bars i:nth-child(2) { height: 65%; animation-delay: 100ms; }
+  .skeleton--bars i:nth-child(3) { height: 50%; animation-delay: 200ms; }
+  .skeleton--bars i:nth-child(4) { height: 85%; animation-delay: 300ms; }
+  .skeleton--bars i:nth-child(5) { height: 55%; animation-delay: 400ms; }
+  .skeleton--bars i:nth-child(6) { height: 70%; animation-delay: 500ms; }
+  .skeleton--bars i:nth-child(7) { height: 45%; animation-delay: 600ms; }
+
+  .skeleton--row {
+    width: min(420px, 100%);
+    height: 20px;
+  }
+
+  @keyframes pulse {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton,
+    .skeleton--bars i {
+      animation: none;
+    }
+  }
+
+  /* ---------- state preview links ---------- */
+  .state-links {
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px dashed var(--color-border);
+  }
+
+  .state-links a {
+    color: var(--color-accent-ink);
+  }
+</style>

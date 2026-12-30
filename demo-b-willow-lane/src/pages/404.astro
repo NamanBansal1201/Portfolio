@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Page not found — Willow Lane Salon';
+const description = 'That page is out of the chair. See services or book at Willow Lane Salon.';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section notfound">
+    <div class="wrap">
+      <div class="notfound__card" data-reveal>
+        <p class="eyebrow">404</p>
+        <h1>That page is out of the chair.</h1>
+        <p class="notfound__body">The link may be old. The books are still open.</p>
+        <div class="notfound__actions">
+          <a class="btn btn-primary" href="/willow-lane/book/">Book an appointment</a>
+          <a class="btn btn-secondary" href="/willow-lane/services/">See services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    display: flex;
+    align-items: center;
+    min-height: min(70vh, 640px);
+  }
+
+  .notfound__card {
+    max-width: 46rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: clamp(var(--space-5), 4vw, var(--space-7));
+  }
+
+  .notfound h1 {
+    font-size: var(--step-5);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    margin-top: var(--space-3);
+  }
+
+  .notfound__body {
+    margin-top: var(--space-4);
+    color: var(--color-muted);
+    max-width: 34rem;
+  }
+
+  .notfound__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+</style>

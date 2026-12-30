@@ -1,0 +1,18 @@
+---
+// Signature component: hairline ledger row — name + italic descriptor left, price right.
+interface Props {
+  name: string;
+  note?: string;
+  price: string;
+}
+const { name, note, price } = Astro.props;
+---
+
+<li class="ledger-row">
+  <span class="ledger-row__main">
+    <span class="ledger-row__name">{name}</span>
+    {note && <span class="ledger-row__note">{note}</span>}
+  </span>
+  <span class="ledger-row__spacer" aria-hidden="true"></span>
+  <span class="ledger-row__price">{price}</span>
+</li>

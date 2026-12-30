@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- Reduced-motion harness: forces prefers-reduced-motion: reduce BEFORE the real
+     Hero3D module executes, then loads that exact built module unchanged.
+     Evidence: two screenshots N seconds apart must be byte-identical (frozen
+     composed still) and visibly non-black. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>reduced-motion harness</title>
+    <script>
+      // Override first: the Hero3D module reads matchMedia at eval time.
+      (function () {
+        var orig = window.matchMedia.bind(window);
+        window.matchMedia = function (q) {
+          if (String(q).indexOf('prefers-reduced-motion') !== -1) {
+            return {
+              matches: true,
+              media: String(q),
+              onchange: null,
+              addEventListener: function () {},
+              removeEventListener: function () {},
+              addListener: function () {},
+              removeListener: function () {},
+              dispatchEvent: function () { return false; },
+            };
+          }
+          return orig(q);
+        };
+      })();
+    </script>
+    <style>
+      /* dark palette: the module reads prefers-color-scheme (browser is dark)
+         and paints cream wire lines — the ground must match, as on the live page */
+      :root {
+        --color-bg: #1b150f;
+        --color-surface: #241c14;
+        --color-fg: #f2ece1;
+        --color-muted: #a99c8c;
+        --color-border: #3a3128;
+        --step--1: 0.875rem;
+        --space-3: 12px;
+        --space-4: 16px;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: var(--color-bg);
+        color: var(--color-fg);
+        font: 16px/1.5 system-ui, sans-serif;
+      }
+      .hero3d {
+        position: relative;
+        width: 100%;
+        max-width: 720px;
+        aspect-ratio: 4 / 3;
+        border: 1px solid var(--color-border);
+        background: var(--color-surface);
+        overflow: hidden;
+      }
+      .hero3d canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .hero3d__label {
+        position: absolute;
+        left: var(--space-4);
+        bottom: var(--space-3);
+        font-size: var(--step--1);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--color-muted);
+        pointer-events: none;
+      }
+      #status {
+        font: 13px ui-monospace, Consolas, monospace;
+        margin-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero3d" data-hero3d>
+      <canvas aria-hidden="true"></canvas>
+      <p class="hero3d__label" aria-hidden="true">site, being built</p>
+    </div>
+    <p id="status">booting…</p>
+    <script>
+      window.__frames = 0;
+      (function count() {
+        window.__frames++;
+        requestAnimationFrame(count);
+      })();
+    </script>
+    <script type="module">
+      const status = document.getElementById('status');
+      status.textContent =
+        'reduce matches: ' +
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      await import('/naman/_astro/Hero3D.astro_astro_type_script_index_0_lang.DKR3LG32.js');
+      setTimeout(() => {
+        const c = document.querySelector('[data-hero3d] canvas');
+        status.textContent +=
+          ' | canvas: ' + (c ? c.width + 'x' + c.height : 'missing') +
+          ' | raf frames in 2s window pending';
+      }, 1500);
+    </script>
+  </body>
+</html>

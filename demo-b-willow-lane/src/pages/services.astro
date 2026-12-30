@@ -1,0 +1,280 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LedgerRow from '../components/LedgerRow.astro';
+
+const title = 'Services and Pricing — Willow Lane Salon';
+const description =
+  'Starting prices for cuts, colour, balayage and treatments. Confirmed with you before we begin.';
+
+const groups = [
+  {
+    id: 'cuts',
+    label: 'Cuts',
+    items: [
+      { name: "Women's cut and style", price: '75' },
+      { name: "Men's cut", price: '40' },
+      { name: 'Fringe trim', price: '15' },
+      { name: 'Blowout', price: '55' },
+      { name: 'Special occasion styling', price: '95' },
+    ],
+  },
+  {
+    id: 'colour',
+    label: 'Colour',
+    items: [
+      { name: 'Root colour', price: '110' },
+      { name: 'Full colour', price: '135' },
+      { name: 'Partial highlights', price: '95' },
+      { name: 'Full highlights', price: '165' },
+      { name: 'Balayage', price: '190' },
+      { name: 'Toner refresh', price: '45' },
+      { name: 'Gloss', price: '55' },
+    ],
+  },
+  {
+    id: 'treatments',
+    label: 'Treatments',
+    items: [
+      { name: 'Bond repair', price: '45' },
+      { name: 'Deep conditioning', price: '35' },
+      { name: 'Scalp treatment', price: '40' },
+      { name: 'Keratin smoothing', price: '280' },
+    ],
+  },
+  {
+    id: 'add-ons',
+    label: 'Add-ons',
+    items: [
+      { name: 'Fringe trim with any colour service', price: '10' },
+      { name: 'Blow-dry add-on after treatment', price: '25' },
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'How long will it take?',
+    a: "A cut runs about an hour. Colour with balayage is three to four. We'll tell you when you book.",
+  },
+  {
+    q: 'Can I bring a photo?',
+    a: "Bring all of them. We'll say honestly what works on your hair and what doesn't.",
+  },
+  {
+    q: 'What if I want to switch stylists?',
+    a: 'Say so at the desk. Half the people on our books switched from someone else here.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Page header -->
+  <section class="section--tight head-section">
+    <div class="wrap">
+      <div class="page-head" data-reveal>
+        <p class="eyebrow">Services</p>
+        <h1>Services and pricing</h1>
+        <p class="page-head__sub">
+          Every price below is a starting point. Hair length and density change the number, and we
+          tell you what it will be before we start.
+        </p>
+      </div>
+      <figure class="head-media" data-reveal>
+        <img
+          src="/willow-lane/images/services-tools.jpg"
+          alt="Scissors, combs and colour bowls laid out at the styling station"
+          width="1600"
+          height="900"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <!-- Price list -->
+  <section class="section" aria-label="Price list">
+    <div class="wrap">
+      {
+        groups.map((group) => (
+          <div class="ledger-group">
+            <h2 class="ledger-group__title">{group.label}</h2>
+            <ul class="ledger" data-reveal-group>
+              {group.items.map((item) => (
+                <LedgerRow {...item} />
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Mini FAQ -->
+  <section class="section--tight faq-section" aria-label="Common questions">
+    <div class="wrap">
+      <dl class="faq" data-reveal-group>
+        {
+          faqs.map((faq) => (
+            <div class="faq__row" data-reveal>
+              <dt>{faq.q}</dt>
+              <dd>{faq.a}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="wrap cta-band__inner" data-reveal>
+      <div>
+        <h2 id="cta-title">Ready when you are</h2>
+        <p>
+          Send a booking request with the service you want and a day that suits you. We text back
+          within one business day.
+        </p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn-onaccent" href="/willow-lane/book/">Book an appointment</a>
+        <a class="btn btn-onaccent-outline" href="tel:+15550148870">Call (555) 014-8870</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .head-section {
+    padding-block: clamp(var(--space-7), 7vw, var(--space-9)) 0;
+  }
+
+  .page-head {
+    max-width: 52rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: clamp(var(--space-5), 4vw, var(--space-7));
+  }
+
+  .page-head h1 {
+    font-size: var(--step-5);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    margin-top: var(--space-3);
+  }
+
+  .page-head__sub {
+    margin-top: var(--space-4);
+    color: var(--color-muted);
+    max-width: 40rem;
+  }
+
+  .head-media {
+    margin-top: clamp(var(--space-6), 6vw, var(--space-8));
+  }
+
+  .head-media img {
+    width: 100%;
+    height: clamp(220px, 34vh, 380px);
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .ledger-group + .ledger-group {
+    margin-top: clamp(var(--space-7), 7vw, var(--space-9));
+  }
+
+  .ledger-group__title {
+    font-size: var(--step-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .faq-section {
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .faq {
+    max-width: 44rem;
+    margin: 0;
+  }
+
+  .faq__row {
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .faq__row:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .faq dt {
+    font-weight: 400;
+    font-size: var(--step-1);
+  }
+
+  .faq dd {
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+    max-width: 40rem;
+  }
+
+  .cta-band {
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+    padding-block: clamp(var(--space-8), 9vw, var(--space-9));
+  }
+
+  .cta-band__inner {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .cta-band h2 {
+    font-size: var(--step-4);
+    color: inherit;
+  }
+
+  .cta-band p {
+    margin-top: var(--space-3);
+    max-width: 34rem;
+    opacity: 0.92;
+  }
+
+  .cta-band__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .btn-onaccent {
+    background: var(--color-accent-fg);
+    color: var(--color-accent);
+  }
+
+  .btn-onaccent:hover {
+    filter: brightness(0.94);
+  }
+
+  .btn-onaccent-outline {
+    border-color: var(--color-accent-fg);
+    color: var(--color-accent-fg);
+    background: transparent;
+  }
+
+  .btn-onaccent-outline:hover {
+    background: color-mix(in srgb, var(--color-accent-fg) 16%, transparent);
+  }
+
+  @media (min-width: 900px) {
+    .cta-band__inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      justify-items: end;
+    }
+
+    .cta-band__actions {
+      justify-content: flex-end;
+    }
+  }
+</style>

@@ -1,0 +1,557 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LedgerRow from '../components/LedgerRow.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import StylistCard from '../components/StylistCard.astro';
+
+const title = 'Willow Lane Salon — Cuts and Colour in Cedar Hollow';
+const description =
+  'Consultation-first cuts, colour and balayage at 31 Willow Lane. Book by text back within one business day.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'HairSalon',
+  name: 'Willow Lane Salon',
+  description,
+  url: 'https://example.com/',
+  telephone: '+1-555-014-8870',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '31 Willow Lane',
+    addressLocality: 'Cedar Hollow',
+    addressCountry: 'US',
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '19:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Saturday'],
+      opens: '09:00',
+      closes: '16:00',
+    },
+  ],
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '240' },
+};
+
+const services = [
+  { name: "Women's cut and style", price: '75' },
+  { name: "Men's cut", price: '40' },
+  { name: 'Balayage', price: '190' },
+  { name: 'Root colour', price: '110' },
+  { name: 'Bond repair treatment', price: '45' },
+  { name: 'Blowout', price: '55' },
+];
+
+const stylists = [
+  {
+    image: '/willow-lane/images/stylist-1.jpg',
+    alt: 'Maya Ortiz, colour and balayage specialist at Willow Lane Salon',
+    name: 'Maya Ortiz',
+    meta: 'Colour and balayage · 11 years',
+    bio: '',
+    quote: '',
+    books: '',
+  },
+  {
+    image: '/willow-lane/images/stylist-2.jpg',
+    alt: 'Jordan Ellis, cuts and curls specialist at Willow Lane Salon',
+    name: 'Jordan Ellis',
+    meta: 'Cuts and curls · 7 years',
+    bio: '',
+    quote: '',
+    books: '',
+  },
+  {
+    image: '/willow-lane/images/stylist-3.jpg',
+    alt: 'Camille Brooks, blondes and event styling at Willow Lane Salon',
+    name: 'Camille Brooks',
+    meta: 'Blondes and event styling · 9 years',
+    bio: '',
+    quote: '',
+    books: '',
+  },
+];
+
+const gallery = [
+  { src: '/willow-lane/images/gallery-1.jpg', alt: 'Long dark hair styled with a soft wave' },
+  { src: '/willow-lane/images/gallery-2.jpg', alt: 'A blowout being finished with a round brush' },
+  { src: '/willow-lane/images/gallery-3.jpg', alt: 'A shaped curly hairstyle' },
+  { src: '/willow-lane/images/gallery-4.jpg', alt: 'Braids styled at Willow Lane Salon' },
+  { src: '/willow-lane/images/gallery-5.jpg', alt: 'A blonde colour with soft light' },
+  { src: '/willow-lane/images/gallery-6.jpg', alt: 'Hair pulled up into a loose bun' },
+];
+
+const reviews = [
+  {
+    quote:
+      'Maya is the first stylist who listened before touching my hair. The balayage grew out beautifully six months later.',
+    name: 'Erin K.',
+  },
+  {
+    quote: "I've left every other salon in town. This is the one where I rebook before I walk out.",
+    name: 'Tomas L.',
+  },
+  {
+    quote:
+      "Jordan cut my daughter's curls without turning them into a triangle. She cried happy tears.",
+    name: 'Alicia M.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__media">
+      <img
+        src="/willow-lane/images/hero.jpg"
+        alt="The wash station and mirrors at Willow Lane Salon"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="wrap">
+      <div class="hero__card" data-reveal>
+        <p class="eyebrow">Hair salon on Willow Lane</p>
+        <h1>The cut you stop thinking about once it&rsquo;s done.</h1>
+        <p class="hero__sub">
+          Every appointment starts with a consultation, so the colour you leave with is the colour
+          you asked for.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn-primary" href="/willow-lane/book/">Book an appointment</a>
+          <a class="btn btn-secondary" href="tel:+15550148870">Call (555) 014-8870</a>
+        </div>
+        <p class="badge hero__badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"
+            ></path>
+          </svg>
+          4.9 · 240+ Google reviews
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <div class="trust">
+    <div class="wrap trust__inner">
+      <p><strong>Open today</strong> 9a–7p</p>
+      <p><strong>Find us</strong> 31 Willow Lane, Cedar Hollow</p>
+      <p><strong>First appointment</strong> Consultation first</p>
+    </div>
+  </div>
+
+  <!-- Services preview -->
+  <section class="section" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Services</p>
+        <h2 id="services-title">What we do, and what it costs</h2>
+        <p>Starting prices. We confirm the final number at your consultation, before anything begins.</p>
+      </div>
+      <ul class="ledger" data-reveal-group>
+        {services.map((item) => <LedgerRow {...item} />)}
+      </ul>
+      <p class="services__more" data-reveal>
+        <a class="link" href="/willow-lane/services/">See all services →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Lookbook spread -->
+  <section class="lookbook" aria-label="Lookbook">
+    <img
+      src="/willow-lane/images/lookbook.jpg"
+      alt="Long hair styled in a soft wave at Willow Lane Salon"
+      width="1600"
+      height="900"
+      loading="lazy"
+    />
+    <div class="lookbook__caption" data-reveal>
+      <p>Colour that grows out kindly. Curls cut with the curl pattern, not against it.</p>
+    </div>
+  </section>
+
+  <!-- Meet the stylists -->
+  <section class="section" aria-labelledby="stylists-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">The team</p>
+        <h2 id="stylists-title">Who you&rsquo;ll sit with</h2>
+      </div>
+      <div class="stylists-grid" data-reveal-group>
+        {
+          stylists.map((stylist) => (
+            <div data-reveal>
+              <img
+                src={stylist.image}
+                alt={stylist.alt}
+                width="800"
+                height="1067"
+                loading="lazy"
+              />
+              <p class="stylists-grid__meta">{stylist.meta}</p>
+              <h3>{stylist.name}</h3>
+            </div>
+          ))
+        }
+      </div>
+      <p class="services__more" data-reveal>
+        <a class="link" href="/willow-lane/stylists/">Meet the stylists →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section section--tight gallery-section" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Lookbook</p>
+        <h2 id="gallery-title">Recent work</h2>
+        <p class="small muted">Sample gallery for this demo.</p>
+      </div>
+      <div class="gallery" data-reveal-group>
+        {
+          gallery.map((shot) => (
+            <img src={shot.src} alt={shot.alt} width="800" height="1000" loading="lazy" />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Reviews</p>
+        <h2 id="reviews-title">From people who rebooked</h2>
+        <p class="small muted">Sample reviews shown for this demo.</p>
+      </div>
+      <div class="reviews__grid" data-reveal-group>
+        {reviews.map((review) => <ReviewCard {...review} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours + location -->
+  <section class="section find" aria-labelledby="find-title">
+    <div class="wrap find__grid">
+      <div data-reveal>
+        <div class="section-head">
+          <p class="eyebrow">Hours and location</p>
+          <h2 id="find-title">Find us</h2>
+        </div>
+        <table class="hours">
+          <tbody>
+            <tr><th scope="row">Tuesday–Friday</th><td>9a–7p</td></tr>
+            <tr><th scope="row">Saturday</th><td>9a–4p</td></tr>
+            <tr><th scope="row">Sunday–Monday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+        <p class="find__address">
+          31 Willow Lane<br />
+          Cedar Hollow
+        </p>
+        <div class="find__actions">
+          <a
+            class="btn btn-primary"
+            href="https://www.google.com/maps/search/?api=1&query=31+Willow+Lane+Cedar+Hollow"
+            target="_blank"
+            rel="noopener">Get directions</a
+          >
+          <a class="btn btn-secondary" href="tel:+15550148870">Call (555) 014-8870</a>
+        </div>
+      </div>
+      <div class="find__map" data-reveal>
+        <iframe
+          title="Map showing 31 Willow Lane, Cedar Hollow"
+          src="https://maps.google.com/maps?q=31%20Willow%20Lane&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="wrap cta-band__inner" data-reveal>
+      <div>
+        <h2 id="cta-title">Ready when you are</h2>
+        <p>
+          Send a booking request with the service you want and a day that suits you. We text back
+          within one business day.
+        </p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn-onaccent" href="/willow-lane/book/">Book an appointment</a>
+        <a class="btn btn-onaccent-outline" href="tel:+15550148870">Call (555) 014-8870</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+  }
+
+  .hero__media img {
+    width: 100%;
+    height: clamp(320px, 58vh, 620px);
+    object-fit: cover;
+  }
+
+  .hero__card {
+    position: relative;
+    margin-top: clamp(-72px, -8vw, -48px);
+    margin-bottom: var(--space-7);
+    max-width: 46rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: clamp(var(--space-5), 4vw, var(--space-7));
+  }
+
+  .hero__card h1 {
+    font-size: var(--step-5);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    margin-top: var(--space-3);
+  }
+
+  .hero__sub {
+    margin-top: var(--space-4);
+    color: var(--color-muted);
+    max-width: 34rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .hero__badge {
+    margin-top: var(--space-5);
+  }
+
+  .trust {
+    border-block: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .trust__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-7);
+    padding-block: var(--space-4);
+    font-size: var(--step--1);
+  }
+
+  .trust__inner strong {
+    font-weight: 500;
+    margin-right: var(--space-2);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+  }
+
+  .services__more {
+    margin-top: var(--space-5);
+  }
+
+  .lookbook {
+    position: relative;
+  }
+
+  .lookbook > img {
+    width: 100%;
+    height: clamp(300px, 52vh, 560px);
+    object-fit: cover;
+  }
+
+  .lookbook__caption {
+    position: absolute;
+    inset: auto 0 0;
+    background: linear-gradient(to top, rgb(25 21 20 / 0.72), transparent);
+    padding: var(--space-9) var(--gutter) var(--space-6);
+  }
+
+  .lookbook__caption p {
+    width: min(100%, var(--wrap));
+    margin-inline: auto;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step-3);
+    line-height: 1.2;
+    color: #fbf8f6;
+    max-width: 30ch;
+  }
+
+  .stylists-grid {
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: 1fr;
+  }
+
+  .stylists-grid img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .stylists-grid__meta {
+    margin-top: var(--space-4);
+    font-size: var(--step--1);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .stylists-grid h3 {
+    font-size: var(--step-3);
+    margin-top: var(--space-1);
+  }
+
+  @media (min-width: 760px) {
+    .stylists-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .gallery-section {
+    background: var(--color-surface);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .reviews__grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 760px) {
+    .reviews__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .find__grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .hours {
+    width: 100%;
+    max-width: 26rem;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hours th,
+  .hours td {
+    text-align: left;
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 300;
+  }
+
+  .hours td {
+    text-align: right;
+  }
+
+  .find__address {
+    margin-top: var(--space-5);
+  }
+
+  .find__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .find__map iframe {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    filter: saturate(0.9);
+  }
+
+  @media (min-width: 900px) {
+    .find__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-9);
+    }
+  }
+
+  .cta-band {
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+    padding-block: clamp(var(--space-8), 9vw, var(--space-9));
+  }
+
+  .cta-band__inner {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .cta-band h2 {
+    font-size: var(--step-4);
+    color: inherit;
+  }
+
+  .cta-band p {
+    margin-top: var(--space-3);
+    max-width: 34rem;
+    opacity: 0.92;
+  }
+
+  .cta-band__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .btn-onaccent {
+    background: var(--color-accent-fg);
+    color: var(--color-accent);
+  }
+
+  .btn-onaccent:hover {
+    filter: brightness(0.94);
+  }
+
+  .btn-onaccent-outline {
+    border-color: var(--color-accent-fg);
+    color: var(--color-accent-fg);
+    background: transparent;
+  }
+
+  .btn-onaccent-outline:hover {
+    background: color-mix(in srgb, var(--color-accent-fg) 16%, transparent);
+  }
+
+  @media (min-width: 900px) {
+    .cta-band__inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      justify-items: end;
+    }
+
+    .cta-band__actions {
+      justify-content: flex-end;
+    }
+  }
+</style>
