@@ -1,0 +1,13 @@
+---
+interface Props {
+  quote: string;
+  name: string;
+}
+const { quote, name } = Astro.props;
+---
+
+<figure class="review">
+  <div class="review__stars" aria-label="5 out of 5 stars">★★★★★</div>
+  <blockquote>{quote}</blockquote>
+  <figcaption>{name}</figcaption>
+</figure>

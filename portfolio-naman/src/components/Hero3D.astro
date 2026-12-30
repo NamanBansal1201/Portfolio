@@ -1,0 +1,299 @@
+---
+// Raw WebGL hero (no library — keeps the chunk ~6KB, well under the <60KB budget).
+// One context, lazy boot after paint, DPR <= 2. Reduced motion: one composed still frame.
+// WebGL failure: panel hides itself (no empty box, no black canvas).
+---
+
+<div class="hero3d" data-hero3d>
+  <canvas aria-hidden="true"></canvas>
+  <p class="hero3d__label" aria-hidden="true">site, being built</p>
+</div>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function boot() {
+    const root = document.querySelector<HTMLElement>('[data-hero3d]');
+    if (!root) return;
+    const canvas = root.querySelector('canvas');
+    if (!canvas) return;
+
+    const gl = canvas.getContext('webgl', {
+      alpha: true,
+      antialias: true,
+      powerPreference: 'low-power',
+    });
+    if (!gl) {
+      root.style.display = 'none';
+      return;
+    }
+
+    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const ink = dark ? [0.949, 0.925, 0.882] : [0.141, 0.11, 0.078]; // #F2ECE1 / #241C14
+    const line = dark ? [0.227, 0.204, 0.173] : [0.871, 0.827, 0.761]; // grid
+    const terracotta = [0.733, 0.29, 0.118]; // #BB4A1E
+
+    // ---------- shaders ----------
+    const vs = `
+      attribute vec3 aPos;
+      uniform mat4 uMvp;
+      void main() { gl_Position = uMvp * vec4(aPos, 1.0); }
+    `;
+    const fs = `
+      precision mediump float;
+      uniform vec3 uColor;
+      uniform float uOpacity;
+      void main() { gl_FragColor = vec4(uColor, uOpacity); }
+    `;
+
+    const compile = (type: number, src: string) => {
+      const sh = gl.createShader(type)!;
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error('shader');
+      return sh;
+    };
+
+    let program: WebGLProgram;
+    try {
+      program = gl.createProgram()!;
+      gl.attachShader(program, compile(gl.VERTEX_SHADER, vs));
+      gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('link');
+    } catch {
+      root.style.display = 'none';
+      return;
+    }
+    gl.useProgram(program);
+
+    const aPos = gl.getAttribLocation(program, 'aPos');
+    const uMvp = gl.getUniformLocation(program, 'uMvp');
+    const uColor = gl.getUniformLocation(program, 'uColor');
+    const uOpacity = gl.getUniformLocation(program, 'uOpacity');
+
+    // ---------- geometry (all flat line segments) ----------
+    const gridPts: number[] = [];
+    const gw = 12;
+    const gh = 7;
+    const step = 0.55;
+    for (let x = -gw / 2; x <= gw / 2 + 0.001; x += step) gridPts.push(x, -gh / 2, -1.6, x, gh / 2, -1.6);
+    for (let y = -gh / 2; y <= gh / 2 + 0.001; y += step) gridPts.push(-gw / 2, y, -1.6, gw / 2, y, -1.6);
+
+    const w = 3.4;
+    const h = 2.15;
+    const top = h / 2;
+    const bar = top - 0.34;
+    const wirePts: number[] = [];
+    const seg = (x1: number, y1: number, x2: number, y2: number, z = 0) =>
+      wirePts.push(x1, y1, z, x2, y2, z);
+
+    // outer frame + title bar
+    seg(-w / 2, -h / 2, w / 2, -h / 2);
+    seg(w / 2, -h / 2, w / 2, top);
+    seg(w / 2, top, -w / 2, top);
+    seg(-w / 2, top, -w / 2, -h / 2);
+    seg(-w / 2, bar, w / 2, bar);
+    // content rows
+    seg(-w / 2 + 0.3, bar - 0.42, w / 2 - 1.3, bar - 0.42);
+    seg(-w / 2 + 0.3, bar - 0.58, w / 2 - 1.3, bar - 0.58);
+    seg(-w / 2 + 0.3, bar - 0.92, w / 2 - 0.6, bar - 0.92);
+    seg(-w / 2 + 0.3, bar - 1.08, w / 2 - 0.9, bar - 1.08);
+    seg(-w / 2 + 0.3, bar - 1.24, w / 2 - 1.6, bar - 1.24);
+    seg(-w / 2 + 0.3, -h / 2 + 0.28, w / 2 - 0.3, -h / 2 + 0.28);
+    // three dots on the title bar
+    const dot = (cx: number) => {
+      const r = 0.05;
+      for (let a = 0; a < 12; a++) {
+        const a1 = (a / 12) * Math.PI * 2;
+        const a2 = ((a + 1) / 12) * Math.PI * 2;
+        seg(cx + Math.cos(a1) * r, bar + 0.17 + Math.sin(a1) * r, cx + Math.cos(a2) * r, bar + 0.17 + Math.sin(a2) * r);
+      }
+    };
+    dot(-w / 2 + 0.22);
+    dot(-w / 2 + 0.42);
+    dot(-w / 2 + 0.62);
+
+    // accent: CTA button outline + link underline (terracotta, slightly in front)
+    const accPts: number[] = [];
+    const bx = w / 2 - 1.05;
+    const by = -h / 2 + 0.62;
+    const bw = 0.78;
+    const bh = 0.3;
+    accPts.push(
+      bx - bw / 2, by - bh / 2, 0.01, bx + bw / 2, by - bh / 2, 0.01,
+      bx + bw / 2, by - bh / 2, 0.01, bx + bw / 2, by + bh / 2, 0.01,
+      bx + bw / 2, by + bh / 2, 0.01, bx - bw / 2, by + bh / 2, 0.01,
+      bx - bw / 2, by + bh / 2, 0.01, bx - bw / 2, by - bh / 2, 0.01,
+      -w / 2 + 0.3, bar - 0.66, 0.01, w / 2 - 2.2, bar - 0.66, 0.01
+    );
+
+    const makeBuffer = (pts: number[]) => {
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW);
+      return { buf, count: pts.length / 3 };
+    };
+    const grid = makeBuffer(gridPts);
+    const wire = makeBuffer(wirePts);
+    const accent = makeBuffer(accPts);
+
+    // ---------- tiny matrix math ----------
+    type M = Float32Array;
+    const mul = (a: M, b: M): M => {
+      const o = new Float32Array(16);
+      for (let c = 0; c < 4; c++)
+        for (let r = 0; r < 4; r++) {
+          let s = 0;
+          for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k];
+          o[c * 4 + r] = s;
+        }
+      return o;
+    };
+    const persp = (fov: number, aspect: number, near: number, far: number): M => {
+      const f = 1 / Math.tan(fov / 2);
+      const o = new Float32Array(16);
+      o[0] = f / aspect;
+      o[5] = f;
+      o[10] = (far + near) / (near - far);
+      o[11] = -1;
+      o[14] = (2 * far * near) / (near - far);
+      return o;
+    };
+    const rotY = (a: number): M => {
+      const o = new Float32Array(16);
+      o[0] = Math.cos(a); o[2] = -Math.sin(a); o[5] = 1; o[8] = Math.sin(a); o[10] = Math.cos(a); o[15] = 1;
+      return o;
+    };
+    const rotX = (a: number): M => {
+      const o = new Float32Array(16);
+      o[0] = 1; o[5] = Math.cos(a); o[6] = Math.sin(a); o[9] = -Math.sin(a); o[10] = Math.cos(a); o[15] = 1;
+      return o;
+    };
+    const trans = (x: number, y: number, z: number): M => {
+      const o = new Float32Array(16);
+      o[0] = o[5] = o[10] = o[15] = 1;
+      o[12] = x; o[13] = y; o[14] = z;
+      return o;
+    };
+
+    // view: camera at z = 7.4 looking at origin
+    const view = trans(0, 0, -7.4);
+    let proj = persp((32 * Math.PI) / 180, 1, 0.1, 50);
+
+    // ---------- draw ----------
+    const drawGroup = (
+      g: { buf: WebGLBuffer | null; count: number },
+      mvp: M,
+      color: number[],
+      opacity: number
+    ) => {
+      gl.bindBuffer(gl.ARRAY_BUFFER, g.buf);
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.uniformMatrix4fv(uMvp, false, mvp);
+      gl.uniform3fv(uColor, color);
+      gl.uniform1f(uOpacity, opacity);
+      gl.drawArrays(gl.LINES, 0, g.count);
+    };
+
+    const draw = (t: number) => {
+      const s = t * 0.001;
+      const wireModel = mul(rotY(Math.sin(s * 0.14) * 0.24), rotX(Math.cos(s * 0.1) * 0.07));
+      const gridModel = mul(trans(Math.sin(s * 0.07) * 0.2, 0, 0), rotY(Math.sin(s * 0.09) * 0.1));
+      const base = mul(proj, view);
+
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      drawGroup(grid, mul(base, gridModel), line, 0.55);
+      drawGroup(wire, mul(base, wireModel), ink, 0.9);
+      drawGroup(accent, mul(base, wireModel), terracotta, 0.82 + Math.sin(s * 1.1) * 0.18);
+    };
+
+    const resize = () => {
+      const width = root.clientWidth;
+      const height = root.clientHeight;
+      if (!width || !height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      proj = persp((32 * Math.PI) / 180, width / height, 0.1, 50);
+      draw(lastT);
+    };
+
+    let raf = 0;
+    let lastT = 1400;
+    let visible = true;
+
+    const loop = (t: number) => {
+      raf = requestAnimationFrame(loop);
+      if (!visible || document.hidden) return;
+      lastT = t;
+      draw(t);
+    };
+
+    // isIntersecting (standard) — never the non-standard isVisible, which some
+    // engines implement as false even while the element is on screen.
+    const io = new IntersectionObserver((e) => (visible = e[0]?.isIntersecting ?? true), { threshold: 0.05 });
+    io.observe(root);
+    const ro = new ResizeObserver(resize);
+    ro.observe(root);
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.clearColor(0, 0, 0, 0);
+
+    resize();
+    if (reduce) {
+      draw(1400); // composed still frame
+    } else {
+      raf = requestAnimationFrame(loop);
+    }
+
+    window.addEventListener(
+      'pagehide',
+      () => {
+        cancelAnimationFrame(raf);
+        io.disconnect();
+        ro.disconnect();
+        [grid, wire, accent].forEach((g) => gl.deleteBuffer(g.buf));
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+      },
+      { once: true }
+    );
+  }
+
+  if ('requestIdleCallback' in window) {
+    (window as any).requestIdleCallback(boot, { timeout: 2500 });
+  } else {
+    setTimeout(boot, 1200);
+  }
+</script>
+
+<style>
+  .hero3d {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .hero3d canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hero3d__label {
+    position: absolute;
+    left: var(--space-4);
+    bottom: var(--space-3);
+    font-size: var(--step--1);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    pointer-events: none;
+  }
+</style>

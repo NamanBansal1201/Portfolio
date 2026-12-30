@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StylistCard from '../components/StylistCard.astro';
+
+const title = 'The Stylists — Willow Lane Salon';
+const description = 'Maya, Jordan and Camille: colour, curls and blondes. Three chairs, three specialties.';
+
+const stylists = [
+  {
+    image: '/willow-lane/images/stylist-1.jpg',
+    alt: 'Maya Ortiz, colour and balayage specialist at Willow Lane Salon',
+    name: 'Maya Ortiz',
+    meta: 'Colour and balayage · 11 years',
+    bio: 'Maya trained in Austin before moving home in 2019. She takes two new colour clients a week so every consultation gets time.',
+    quote: "I'd rather talk you out of a colour you'll hate at week six.",
+    books: 'balayage, colour correction, root work',
+  },
+  {
+    image: '/willow-lane/images/stylist-2.jpg',
+    alt: 'Jordan Ellis, cuts and curls specialist at Willow Lane Salon',
+    name: 'Jordan Ellis',
+    meta: 'Cuts and curls · 7 years',
+    bio: "Jordan cuts dry, so the shape you see is the shape you leave with. They handle our curly-hair clients and most of the men's cuts.",
+    quote: 'Curly hair gets cut the way it actually falls.',
+    books: 'curls, short cuts, fringe',
+  },
+  {
+    image: '/willow-lane/images/stylist-3.jpg',
+    alt: 'Camille Brooks, blondes and event styling at Willow Lane Salon',
+    name: 'Camille Brooks',
+    meta: 'Blondes and event styling · 9 years',
+    bio: 'Camille does our blonding, extensions and wedding-party work. Saturdays fill with her first, so book ahead.',
+    quote: 'Bring the dress, the heels, and three photos you love.',
+    books: 'highlights, updos, event styling',
+  },
+];
+
+const gallery = [
+  { src: '/willow-lane/images/gallery-1.jpg', alt: 'Long dark hair styled with a soft wave' },
+  { src: '/willow-lane/images/gallery-2.jpg', alt: 'A blowout being finished with a round brush' },
+  { src: '/willow-lane/images/gallery-3.jpg', alt: 'A shaped curly hairstyle' },
+  { src: '/willow-lane/images/gallery-4.jpg', alt: 'Braids styled at Willow Lane Salon' },
+  { src: '/willow-lane/images/gallery-5.jpg', alt: 'A blonde colour with soft light' },
+  { src: '/willow-lane/images/gallery-6.jpg', alt: 'Hair pulled up into a loose bun' },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Page header -->
+  <section class="section--tight head-section">
+    <div class="wrap">
+      <div class="page-head" data-reveal>
+        <p class="eyebrow">The team</p>
+        <h1>The stylists</h1>
+        <p class="page-head__sub">Three chairs, three specialties. Ask for the one who does what you need.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profiles -->
+  <section class="section" aria-label="Stylist profiles">
+    <div class="wrap">
+      <div class="profiles" data-reveal-group>
+        {
+          stylists.map((stylist) => (
+            <div data-reveal>
+              <StylistCard {...stylist} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section section--tight gallery-section" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Lookbook</p>
+        <h2 id="gallery-title">Recent work</h2>
+        <p class="small muted">Sample gallery for this demo.</p>
+      </div>
+      <div class="gallery" data-reveal-group>
+        {
+          gallery.map((shot) => (
+            <img src={shot.src} alt={shot.alt} width="800" height="1000" loading="lazy" />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="wrap cta-band__inner" data-reveal>
+      <div>
+        <h2 id="cta-title">Ready when you are</h2>
+        <p>Tell us the name in the booking form.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn-onaccent" href="/willow-lane/book/">Book with a stylist</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .head-section {
+    padding-block: clamp(var(--space-7), 7vw, var(--space-9)) 0;
+  }
+
+  .page-head {
+    max-width: 52rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: clamp(var(--space-5), 4vw, var(--space-7));
+  }
+
+  .page-head h1 {
+    font-size: var(--step-5);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    margin-top: var(--space-3);
+  }
+
+  .page-head__sub {
+    margin-top: var(--space-4);
+    color: var(--color-muted);
+    max-width: 40rem;
+  }
+
+  .profiles {
+    display: grid;
+    gap: clamp(var(--space-7), 7vw, var(--space-9));
+  }
+
+  /* Keep the portrait from growing too tall while the card is stacked. */
+  .profiles :global(.stylist img) {
+    max-width: 26rem;
+  }
+
+  @media (min-width: 760px) {
+    .profiles :global(.stylist) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-6);
+      align-items: center;
+    }
+
+    .profiles :global(.stylist img) {
+      max-width: none;
+    }
+  }
+
+  .gallery-section {
+    background: var(--color-surface);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .cta-band {
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+    padding-block: clamp(var(--space-8), 9vw, var(--space-9));
+  }
+
+  .cta-band__inner {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .cta-band h2 {
+    font-size: var(--step-4);
+    color: inherit;
+  }
+
+  .cta-band p {
+    margin-top: var(--space-3);
+    max-width: 34rem;
+    opacity: 0.92;
+  }
+
+  .cta-band__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .btn-onaccent {
+    background: var(--color-accent-fg);
+    color: var(--color-accent);
+  }
+
+  .btn-onaccent:hover {
+    filter: brightness(0.94);
+  }
+
+  .btn-onaccent-outline {
+    border-color: var(--color-accent-fg);
+    color: var(--color-accent-fg);
+    background: transparent;
+  }
+
+  .btn-onaccent-outline:hover {
+    background: color-mix(in srgb, var(--color-accent-fg) 16%, transparent);
+  }
+
+  @media (min-width: 900px) {
+    .cta-band__inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      justify-items: end;
+    }
+
+    .cta-band__actions {
+      justify-content: flex-end;
+    }
+  }
+</style>

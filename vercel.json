@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "preview",
+  "framework": null,
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/naman", "destination": "/", "permanent": true },
+    { "source": "/naman/:path*", "destination": "/:path*", "permanent": true }
+  ]
+}

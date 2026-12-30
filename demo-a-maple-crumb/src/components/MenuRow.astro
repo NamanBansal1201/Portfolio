@@ -1,0 +1,18 @@
+---
+// Signature component: dotted-leader row, name left, tabular price right.
+interface Props {
+  name: string;
+  note?: string;
+  price: string;
+}
+const { name, note, price } = Astro.props;
+---
+
+<li class="menu-row">
+  <span class="menu-row__main">
+    <span class="menu-row__name">{name}</span>
+    {note && <span class="menu-row__note">{note}</span>}
+  </span>
+  <span class="menu-row__leader" aria-hidden="true"></span>
+  <span class="menu-row__price">{price}</span>
+</li>
