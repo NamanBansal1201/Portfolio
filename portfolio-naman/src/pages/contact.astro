@@ -47,7 +47,7 @@ const needs = [
         </div>
 
         <div class="form-panel" data-reveal>
-          <!-- PLACEHOLDER ENDPOINT: replace FORM_ENDPOINT below with the real form service URL (e.g. Formspree) -->
+          <!-- Web3Forms: paste the access key into WEB3FORMS_KEY in the script below -->
           <form class="form" id="contact-form" novalidate>
             <div class="field">
               <label for="c-name">Name</label>
@@ -94,8 +94,9 @@ const needs = [
 </BaseLayout>
 
 <script>
-  // PLACEHOLDER ENDPOINT: set to a real form service URL (e.g. Formspree) to enable POST.
-  const FORM_ENDPOINT = '';
+  // Web3Forms — paste your access key from https://web3forms.com (Settings → Access Key).
+  // With no key the form shows its honest error state: never a fake success.
+  const WEB3FORMS_KEY = '';
 
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const success = document.getElementById('contact-success');
@@ -127,33 +128,40 @@ const needs = [
     btn.disabled = true;
     btn.textContent = 'Sending…';
 
-    const finish = () => {
+    const fail = () => {
+      document.getElementById('c-form-error')!.hidden = false;
+      btn.disabled = false;
+      btn.textContent = label;
+    };
+
+    if (!WEB3FORMS_KEY) {
+      // Not configured yet — tell the sender the truth instead of faking success.
+      fail();
+      return;
+    }
+
+    try {
+      const payload = Object.fromEntries(new FormData(form));
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          ...payload,
+          access_key: WEB3FORMS_KEY,
+          subject: 'New mockup request — contact page',
+          reply_to: String(payload.email ?? ''),
+        }),
+      });
+      const json = (await res.json()) as { success?: boolean };
+      if (!res.ok || !json.success) throw new Error(String(res.status));
       form.hidden = true;
       if (success) {
         success.hidden = false;
         success.setAttribute('tabindex', '-1');
         success.focus();
       }
-    };
-
-    if (!FORM_ENDPOINT) {
-      // Demo mode: no endpoint configured.
-      setTimeout(finish, 400);
-      return;
-    }
-
-    try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      finish();
     } catch {
-      document.getElementById('c-form-error')!.hidden = false;
-      btn.disabled = false;
-      btn.textContent = label;
+      fail();
     }
   });
 </script>

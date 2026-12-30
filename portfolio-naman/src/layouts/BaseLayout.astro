@@ -5,7 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyBar from '../components/StickyBar.astro';
 
-const { title, description, image = '/preview-screenshots/home-a.png' } = Astro.props;
+const { title, description, image = '/previews/home-a.jpg' } = Astro.props;
 // PLACEHOLDER: replace with the real domain before launch
 const siteUrl = 'https://example.com';
 const canonical = new URL(Astro.url.pathname, siteUrl);
@@ -27,7 +27,7 @@ const fontUrl =
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(import.meta.env.BASE_URL + image.replace(/^\//, ''), siteUrl)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/naman/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href={fontUrl} />

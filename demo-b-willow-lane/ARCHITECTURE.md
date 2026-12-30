@@ -1,7 +1,7 @@
 # ARCHITECTURE.md — Willow Lane Salon (demo site B)
 
 Stack: Astro (static), plain CSS tokens from DESIGN.md, GSAP, Google Fonts CDN.
-Out dir: `../preview/willow-lane/` · Cross-site links: `../maple-crumb/`, `../naman/`.
+Out dir: `../preview/willow-lane/` · Cross-site links: `/maple-crumb/`, `/` (portfolio at the domain root).
 
 ## Folder layout
 

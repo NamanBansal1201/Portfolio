@@ -24,7 +24,7 @@ const description =
   <section class="section" aria-label="Enquiry">
     <div class="wrap contact-grid">
       <div data-reveal>
-        <!-- PLACEHOLDER ENDPOINT: replace FORM_ENDPOINT below with the real form service URL (e.g. Formspree) -->
+        <!-- Demo-only by design: this fictional business shows its success state without sending. The portfolio site's forms are the real ones. -->
         <form class="form" id="enquiry-form" novalidate>
           <div class="field">
             <label for="name">Name</label>
@@ -131,6 +131,7 @@ const description =
 </BaseLayout>
 
 <script>
+  // Demo-only by design: this fictional business shows its success state without sending.
   const FORM_ENDPOINT = '';
 
   const form = document.getElementById('enquiry-form') as HTMLFormElement | null;

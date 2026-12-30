@@ -9,7 +9,7 @@ const root = 'C:/Users/Acer/Documents/Default Project';
 const sites = [
   { dir: 'demo-a-maple-crumb', base: '/maple-crumb/' },
   { dir: 'demo-b-willow-lane', base: '/willow-lane/' },
-  { dir: 'portfolio-naman', base: '/naman/' },
+  { dir: 'portfolio-naman', base: '/' },
 ];
 const names = sites.map((s) => s.base.slice(1, -1));
 

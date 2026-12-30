@@ -4,12 +4,18 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = 'C:/Users/Acer/Documents/Default Project/preview';
-const sites = ['maple-crumb', 'willow-lane', 'naman'];
+// portfolio now lives at the preview root; demos stay in subfolders
+const sites = [
+  { name: 'portfolio(root)', dir: root, skip: ['maple-crumb', 'willow-lane'] },
+  { name: 'maple-crumb', dir: join(root, 'maple-crumb') },
+  { name: 'willow-lane', dir: join(root, 'willow-lane') },
+];
 
-function walk(d) {
+function walk(d, skip = []) {
   return readdirSync(d).flatMap((f) => {
     const p = join(d, f);
-    return statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') ? [p] : [];
+    if (statSync(p).isDirectory()) return skip.includes(f) ? [] : walk(p);
+    return p.endsWith('.html') ? [p] : [];
   });
 }
 
@@ -18,8 +24,8 @@ let checked = 0;
 const problems = [];
 
 for (const site of sites) {
-  const siteDir = join(root, site);
-  for (const file of walk(siteDir)) {
+  const siteDir = site.dir;
+  for (const file of walk(site.dir, site.skip || [])) {
     const html = readFileSync(file, 'utf8');
     const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
     for (const ref of refs) {
@@ -44,7 +50,7 @@ for (const site of sites) {
   }
 }
 
-console.log(`checked ${checked} internal refs across ${sites.length} sites`);
+console.log(`checked ${checked} internal refs across ${sites.length} site roots`);
 if (problems.length) {
   console.log(`BROKEN (${broken}):`);
   problems.forEach((p) => console.log('  ' + p));

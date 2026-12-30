@@ -30,16 +30,27 @@ const TYPES = {
 createServer(async (req, res) => {
   try {
     let pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    let file = normalize(join(ROOT, pathname));
-    if (!file.startsWith(normalize(ROOT))) throw new Error('forbidden');
+    // QA harnesses live outside preview/ so they never ship in the deploy output
+    const QA = join(ROOT, '..', 'qa');
+    let file;
+    if (pathname === '/qa.html' || pathname === '/rm-test.html' || pathname.startsWith('/qa/')) {
+      const rel = pathname.startsWith('/qa/') ? pathname.slice(4) : pathname.slice(1);
+      file = normalize(join(QA, rel));
+      if (!file.startsWith(normalize(QA))) throw new Error('forbidden');
+    } else {
+      file = normalize(join(ROOT, pathname));
+      if (!file.startsWith(normalize(ROOT))) throw new Error('forbidden');
+    }
     let info = await stat(file).catch(() => null);
     if (info?.isDirectory()) file = join(file, 'index.html');
     info = await stat(file).catch(() => null);
     if (!info) {
-      // serve the owning site's 404.html (e.g. /naman/nope/ -> /naman/404.html)
+      // serve the owning site's 404.html (e.g. /maple-crumb/nope/ -> /maple-crumb/404.html),
+      // falling back to the portfolio's styled 404 at the root
       const seg = pathname.split('/').filter(Boolean)[0];
       const nf = seg ? join(ROOT, seg, '404.html') : join(ROOT, '404.html');
-      const body = await readFile(nf).catch(() => null);
+      let body = await readFile(nf).catch(() => null);
+      if (!body && seg) body = await readFile(join(ROOT, '404.html')).catch(() => null);
       if (body) {
         res.writeHead(404, { 'content-type': TYPES['.html'] });
         return res.end(body);
@@ -54,4 +65,6 @@ createServer(async (req, res) => {
     res.writeHead(500);
     res.end('error');
   }
-}).listen(PORT, () => console.log(`preview: http://localhost:${PORT}/maple-crumb/  |  /willow-lane/  |  /naman/`));
+}).listen(PORT, () =>
+  console.log(`preview: http://localhost:${PORT}/  (portfolio)  |  /maple-crumb/  |  /willow-lane/  |  /qa.html`)
+);

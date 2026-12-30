@@ -105,7 +105,7 @@ rating badge 4.9 · 800+ Google reviews (user-specified demo badge) · demo revi
   - Column 2: Hours — Mon–Fri 6:30a–3p, Sat–Sun 7a–3p
   - Column 3: Menu · Our Story · Contact · Get directions
   - Demo line (always visible, its own row): "Demo website by Naman. Fictional business, built to show what's possible."
-  - Credit line: "Built by Naman" → ../naman/
+  - Credit line: "Built by Naman" → `/` (portfolio at root)
 
 ## Meta (per page)
 

@@ -107,7 +107,7 @@ Tue–Fri 9a–7p, Sat 9a–4p, closed Sun–Mon · 3 stylists · rating badge 4
   - Hours: Tue–Fri 9a–7p, Sat 9a–4p, Sun–Mon closed
   - Services · Stylists · Book · Get directions
   - Demo line (own row): "Demo website by Naman. Fictional business, built to show what's possible."
-  - Credit: "Built by Naman" → ../naman/
+  - Credit: "Built by Naman" → `/` (portfolio at root)
 
 ## Meta (per page)
 

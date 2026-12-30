@@ -1,7 +1,7 @@
 # ARCHITECTURE.md — Naman portfolio (unit 3)
 
 Stack: Astro (static), plain CSS tokens from DESIGN.md, GSAP reveals, Three.js hero (portfolio only), Google Fonts CDN.
-Out dir: `../preview/naman/` · Cross-site links: `../maple-crumb/`, `../willow-lane/`.
+Out dir: `../preview/` (portfolio serves the domain root; demos build into subfolders after it) · Cross-site links: `../maple-crumb/`, `../willow-lane/`.
 
 ## Folder layout
 

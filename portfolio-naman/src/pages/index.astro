@@ -55,7 +55,7 @@ const faqs = [
           reviews already deserve.
         </p>
         <div class="hero__actions">
-          <a class="btn btn-primary" href="/naman/contact/">Get a free homepage mockup</a>
+          <a class="btn btn-primary" href="/contact/">Get a free homepage mockup</a>
           <a class="btn btn-secondary" href="#demos">See the two demos</a>
         </div>
       </div>
@@ -89,7 +89,7 @@ const faqs = [
             done. If it is, the full site is $499 flat.
           </p>
         </div>
-        <a class="btn btn-primary" href="/naman/contact/">Get a free homepage mockup</a>
+        <a class="btn btn-primary" href="/contact/">Get a free homepage mockup</a>
       </div>
       <ul class="offer-rows" data-reveal-group>
         {
@@ -150,7 +150,7 @@ const faqs = [
             <div class="preview__shot">
               <span class="preview__ph">Maple &amp; Crumb — homepage</span>
               <img
-                src="/naman/previews/home-a.jpg"
+                src="/previews/home-a.jpg"
                 alt="Preview of the Maple & Crumb demo site homepage"
                 width="1600"
                 height="1000"
@@ -177,7 +177,7 @@ const faqs = [
             <div class="preview__shot">
               <span class="preview__ph">Willow Lane Salon — homepage</span>
               <img
-                src="/naman/previews/home-b.jpg"
+                src="/previews/home-b.jpg"
                 alt="Preview of the Willow Lane Salon demo site homepage"
                 width="1600"
                 height="1000"
@@ -218,7 +218,7 @@ const faqs = [
             ))
           }
         </ul>
-        <a class="btn btn-primary how__cta" href="/naman/contact/">Get a free homepage mockup</a>
+        <a class="btn btn-primary how__cta" href="/contact/">Get a free homepage mockup</a>
       </div>
     </div>
   </section>
@@ -236,7 +236,7 @@ const faqs = [
         </p>
       </div>
       <p class="care__link">
-        <a class="link" href="/naman/dashboard/">Open the demo dashboard</a>
+        <a class="link" href="/dashboard/">Open the demo dashboard</a>
         <span class="tag tag--demo">Demo data</span>
       </p>
     </div>
@@ -280,7 +280,7 @@ const faqs = [
         </p>
       </div>
       <div class="form-panel" data-reveal>
-        <!-- PLACEHOLDER ENDPOINT: replace FORM_ENDPOINT below with the real form service URL (e.g. Formspree) -->
+        <!-- Web3Forms: paste the access key into WEB3FORMS_KEY in the script below -->
         <form class="form" id="mockup-form" novalidate>
           <div class="field">
             <label for="f-name">Name</label>
@@ -325,8 +325,9 @@ const faqs = [
 </BaseLayout>
 
 <script>
-  // PLACEHOLDER ENDPOINT: set to a real form service URL (e.g. Formspree) to enable POST.
-  const FORM_ENDPOINT = '';
+  // Web3Forms — paste your access key from https://web3forms.com (Settings → Access Key).
+  // With no key the form shows its honest error state: never a fake success.
+  const WEB3FORMS_KEY = '';
 
   const form = document.getElementById('mockup-form') as HTMLFormElement | null;
   const success = document.getElementById('mockup-success');
@@ -358,29 +359,36 @@ const faqs = [
     btn.disabled = true;
     btn.textContent = 'Sending…';
 
-    const finish = () => {
-      form.hidden = true;
-      if (success) success.hidden = false;
+    const fail = () => {
+      document.getElementById('f-form-error')!.hidden = false;
+      btn.disabled = false;
+      btn.textContent = label;
     };
 
-    if (!FORM_ENDPOINT) {
-      // Demo mode: no endpoint configured.
-      setTimeout(finish, 400);
+    if (!WEB3FORMS_KEY) {
+      // Not configured yet — tell the sender the truth instead of faking success.
+      fail();
       return;
     }
 
     try {
-      const res = await fetch(FORM_ENDPOINT, {
+      const payload = Object.fromEntries(new FormData(form));
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify({
+          ...payload,
+          access_key: WEB3FORMS_KEY,
+          subject: 'New mockup request — portfolio home',
+          reply_to: String(payload.email ?? ''),
+        }),
       });
-      if (!res.ok) throw new Error(String(res.status));
-      finish();
+      const json = (await res.json()) as { success?: boolean };
+      if (!res.ok || !json.success) throw new Error(String(res.status));
+      form.hidden = true;
+      if (success) success.hidden = false;
     } catch {
-      document.getElementById('f-form-error')!.hidden = false;
-      btn.disabled = false;
-      btn.textContent = label;
+      fail();
     }
   });
 </script>

@@ -8,7 +8,7 @@ generic-template look.
 |---|---|---|
 | 🥐 **Demo A — Maple & Crumb** (cafe/bakery) | `/maple-crumb/` | Warm, editorial, food-first — Fraunces + cream/terracotta |
 | 💇 **Demo B — Willow Lane Salon** | `/willow-lane/` | Calm, elegant, airy — Instrument Serif + greige/plum |
-| 🧱 **Portfolio — Naman** | `/naman/` | Confident, minimal — Bricolage Grotesque, warm editorial studio, WebGL hero |
+| 🧱 **Portfolio — Naman** | `/` (domain root) | Confident, minimal — Bricolage Grotesque, warm editorial studio, WebGL hero |
 
 <p>
   <img src="qa-evidence/03-cafe-home-sticky-call-bar.jpg" width="32%" alt="Cafe demo with sticky call bar" />
@@ -33,7 +33,8 @@ Per-site dev servers: `npm run dev:a` (cafe) · `npm run dev:b` (salon) · `npm 
 1. Push this folder to GitHub, import the repo on Vercel.
 2. Nothing to configure — `vercel.json` already sets build command `npm run build`
    and output directory `preview`.
-3. Done — all three sites serve from one domain: `/maple-crumb/`, `/willow-lane/`, `/naman/`.
+3. Done — the portfolio lands at the domain root `/` (the link you send prospects),
+   with the demos at `/maple-crumb/` and `/willow-lane/`. Old `/naman/…` URLs 301-redirect.
 
 Cross-site links and assets already carry per-site base paths, so nothing breaks at
 the domain root. Before going live, swap the `https://example.com` placeholders
@@ -47,7 +48,9 @@ the domain root. Before going live, swap the `https://example.com` placeholders
 ├── portfolio-naman/        # same + public/previews (demo-card screenshots)
 ├── scripts/                # serve-preview · link-check · contrast-audit · base-links
 ├── photo-credits/          # Burst image licenses (raw photo candidates stay out of the repo)
-├── preview/                # build output (gitignored) + QA harnesses (qa.html, rm-test.html)
+├── qa/                     # QA harnesses (qa.html, rm-test.html) — served at /qa.html,
+│                           # deliberately outside preview/ so they never ship in a deploy
+├── preview/                # build output (gitignored): portfolio at root, demos in subfolders
 ├── qa-evidence/            # screenshots backing QA.md
 ├── BRIEF.md                # source of truth for every claim and number
 ├── QA.md                   # seven-gate QA results
@@ -60,9 +63,10 @@ the domain root. Before going live, swap the `https://example.com` placeholders
 1. **Domain `https://example.com`** — `src/layouts/BaseLayout.astro` (`siteUrl`) in
    each site, JSON-LD `url` in both demos' `index.astro`, and every URL in the three
    `public/robots.txt` + `public/sitemap.xml` (each has a `PLACEHOLDER` comment).
-2. **Form endpoint** — `const FORM_ENDPOINT = ''` in 4 files (cafe `contact.astro`,
-   salon `book.astro`, portfolio `index.astro` + `contact.astro`). Paste a Formspree-style
-   URL; until then forms demo their success state without POSTing.
+2. **Web3Forms access key** — paste your key into `WEB3FORMS_KEY` in the two
+   portfolio forms (`index.astro` + `contact.astro`, one constant each). Until then
+   they show an honest error — never a fake success. The two demo forms (cafe
+   enquiry, salon booking) are **demo-only by design** and don't send.
 3. **Fictional demo facts** — addresses, phones, hours, prices, stylist bios, review
    badges for both demos. Full list in each site's `COPY.md` → `[NEED] flags` table.
 4. **Photos** — both demos ship Burst (Shopify free license) images in `public/images/`;
@@ -75,7 +79,8 @@ the domain root. Before going live, swap the `https://example.com` placeholders
 
 - **QA:** seven gates all PASS — see [`QA.md`](QA.md); evidence in [`qa-evidence/`](qa-evidence/).
 - **Repeatable checks:** `node scripts/link-check.mjs` (264/264 links),
-  `node scripts/contrast-audit.mjs` (3 sites × light/dark, all AA), `preview/qa.html`
+  `node scripts/contrast-audit.mjs` (3 sites × light/dark, all AA), `qa/qa.html`
+  (42 width checks; harnesses are outside `preview/` so deploys stay clean)
   (14 routes × 3 widths, 0 px overflow).
 - **Honesty rules:** the portfolio ships no fake clients, testimonials, or stats;
   demo footers say "Demo website by Naman. Fictional business, built to show what's possible."

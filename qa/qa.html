@@ -1,0 +1,121 @@
+<!doctype html>
+<!-- QA harness: renders a built page in three iframes (360 / 768 / 1440) with
+     overflow + load badges. Not part of any site; lives at preview/qa.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>QA harness</title>
+<style>
+  :root { color-scheme: light; }
+  body { font: 13px/1.4 system-ui, sans-serif; margin: 16px; background: #eee; }
+  .row { margin-bottom: 18px; }
+  .label { font-weight: 700; margin-bottom: 4px; display: flex; gap: 10px; align-items: center; }
+  .badge { padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .ok { background: #d7f0d7; color: #1c5e1c; }
+  .bad { background: #ffd9d9; color: #8a1010; }
+  .frame-wrap { overflow: hidden; border: 1px solid #999; background: #fff; }
+  iframe { border: 0; display: block; transform-origin: top left; }
+</style>
+</head>
+<body>
+<div id="summary" style="background:#fff;border:1px solid #999;padding:10px 12px;margin-bottom:16px;font:13px/1.5 ui-monospace,Consolas,monospace">
+  <strong>Overflow check — 3 widths × N pages</strong>
+  <table id="sumtable" style="border-collapse:collapse;margin-top:6px">
+    <tr><th style="text-align:left;padding:2px 14px 2px 0">page</th><th style="text-align:left;padding:2px 14px 2px 0">360</th><th style="text-align:left;padding:2px 14px 2px 0">768</th><th style="text-align:left;padding:2px 14px 2px 0">1440</th></tr>
+  </table>
+  <div id="sumverdict" style="margin-top:6px;font-weight:700">checking…</div>
+</div>
+<div id="app">loading…</div>
+<script>
+  const params = new URLSearchParams(location.search);
+  const pages = (params.get('pages') || '/').split(',');
+  const widths = [360, 768, 1440];
+  const MAX = 640;
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+
+  const jobs = [];
+  const results = [];
+  for (const page of pages) {
+    for (const w of widths) {
+      const row = document.createElement('div');
+      row.className = 'row';
+      const label = document.createElement('div');
+      label.className = 'label';
+      label.innerHTML = page + ' @ ' + w + 'px <span class="badge bad">checking…</span>';
+      row.appendChild(label);
+      const wrap = document.createElement('div');
+      wrap.className = 'frame-wrap';
+      wrap.style.width = Math.min(w, MAX) + 'px';
+      const scale = Math.min(1, MAX / w);
+      const iframe = document.createElement('iframe');
+      iframe.width = w;
+      iframe.height = 720;
+      iframe.style.transform = 'scale(' + scale + ')';
+      iframe.style.width = w + 'px';
+      iframe.style.height = '720px';
+      wrap.style.height = 720 * scale + 'px';
+      wrap.appendChild(iframe);
+      row.appendChild(wrap);
+      app.appendChild(row);
+      jobs.push(
+        new Promise((resolve) => {
+          const t = setTimeout(() => {
+            label.querySelector('.badge').textContent = 'TIMEOUT';
+            resolve();
+          }, 15000);
+          iframe.addEventListener('load', () => {
+            setTimeout(() => {
+              clearTimeout(t);
+              try {
+                const d = iframe.contentDocument;
+                const overflow = d.documentElement.scrollWidth - d.documentElement.clientWidth;
+                const badge = label.querySelector('.badge');
+                if (overflow > 1) {
+                  badge.textContent = 'H-OVERFLOW ' + overflow + 'px';
+                } else {
+                  badge.textContent = 'OK';
+                  badge.className = 'badge ok';
+                }
+                results.push({ page, w, status: badge.textContent, cls: badge.className });
+              } catch (e) {
+                label.querySelector('.badge').textContent = 'ERR ' + e.message;
+              }
+              resolve();
+            }, 900);
+          });
+          iframe.src = page;
+        })
+      );
+    }
+  }
+  Promise.all(jobs).then(() => {
+    document.title = 'QA DONE';
+    const table = document.getElementById('sumtable');
+    for (const page of pages) {
+      const tr = document.createElement('tr');
+      const td0 = document.createElement('td');
+      td0.textContent = page;
+      td0.style.padding = '2px 14px 2px 0';
+      tr.appendChild(td0);
+      for (const w of widths) {
+        const r = results.find((x) => x.page === page && x.w === w);
+        const td = document.createElement('td');
+        td.textContent = r ? r.status : 'MISSING';
+        td.style.padding = '2px 14px 2px 0';
+        td.style.fontWeight = r && r.status === 'OK' ? '700' : '400';
+        td.style.color = r && r.status === 'OK' ? '#1c5e1c' : '#8a1010';
+        tr.appendChild(td);
+      }
+      table.appendChild(tr);
+    }
+    const bad = results.filter((r) => r.status !== 'OK').length;
+    const v = document.getElementById('sumverdict');
+    v.textContent = bad === 0
+      ? 'ALL ' + results.length + ' CHECKS PASS — no horizontal overflow at any width'
+      : bad + ' FAILURE(S)';
+    v.style.color = bad === 0 ? '#1c5e1c' : '#8a1010';
+  });
+</script>
+</body>
+</html>

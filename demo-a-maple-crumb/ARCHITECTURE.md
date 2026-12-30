@@ -1,7 +1,7 @@
 # ARCHITECTURE.md — Maple & Crumb (demo site A)
 
 Stack: Astro (static output), plain CSS tokens from DESIGN.md, GSAP (scroll reveals), Google Fonts CDN.
-Out dir: `../preview/maple-crumb/` · Cross-site links: `../willow-lane/`, `../naman/` (dev server won't resolve them; preview build does).
+Out dir: `../preview/maple-crumb/` · Cross-site links: `/willow-lane/`, `/` (portfolio lives at the domain root; preview build resolves them).
 
 ## Folder layout
 

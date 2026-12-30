@@ -11,7 +11,7 @@
     "dev:a": "npm run dev -w demo-a-maple-crumb",
     "dev:b": "npm run dev -w demo-b-willow-lane",
     "dev:c": "npm run dev -w portfolio-naman",
-    "build": "npm run build --workspaces --if-present",
+    "build": "npm run build -w portfolio-naman && npm run build -w demo-a-maple-crumb && npm run build -w demo-b-willow-lane",
     "preview": "node scripts/serve-preview.mjs"
   }
 }
