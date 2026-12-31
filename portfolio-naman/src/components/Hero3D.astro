@@ -250,6 +250,36 @@
       raf = requestAnimationFrame(loop);
     }
 
+    // Pointer-reactive tilt + glow — fine pointers only (never touch), never under
+    // reduced motion. rAF-throttled; writes are transform/custom-prop only, so no
+    // layout work per move. The box holds no links, so nothing can be blocked.
+    if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let tiltRaf = 0;
+      let px = 0;
+      let py = 0;
+      const applyTilt = () => {
+        tiltRaf = 0;
+        root.style.setProperty('--rx', `${(-py * 4.5).toFixed(2)}deg`);
+        root.style.setProperty('--ry', `${(px * 6).toFixed(2)}deg`);
+        root.style.setProperty('--mx', `${((px + 0.5) * 100).toFixed(1)}%`);
+        root.style.setProperty('--my', `${((py + 0.5) * 100).toFixed(1)}%`);
+      };
+      root.addEventListener('pointermove', (e: PointerEvent) => {
+        const r = root.getBoundingClientRect();
+        px = (e.clientX - r.left) / r.width - 0.5;
+        py = (e.clientY - r.top) / r.height - 0.5;
+        if (!tiltRaf) tiltRaf = requestAnimationFrame(applyTilt);
+      });
+      root.addEventListener('pointerleave', () => {
+        px = 0;
+        py = 0;
+        root.style.setProperty('--rx', '0deg');
+        root.style.setProperty('--ry', '0deg');
+        root.style.setProperty('--mx', '50%');
+        root.style.setProperty('--my', '50%');
+      });
+    }
+
     window.addEventListener(
       'pagehide',
       () => {
@@ -290,10 +320,39 @@
     position: absolute;
     left: var(--space-4);
     bottom: var(--space-3);
+    z-index: 1; /* above the cursor glow */
     font-size: var(--step--1);
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--color-muted);
     pointer-events: none;
+  }
+
+  /* cursor glow — sits over the canvas, under the label, pointer-transparent */
+  .hero3d::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(
+      26rem circle at var(--mx, 50%) var(--my, 50%),
+      rgb(187 74 30 / 0.14),
+      transparent 68%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  /* desktop-only delight: tilt + glow. Touch and reduced-motion get none of it. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .hero3d {
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.2s ease-out;
+    }
+
+    .hero3d:hover::after {
+      opacity: 1;
+    }
   }
 </style>

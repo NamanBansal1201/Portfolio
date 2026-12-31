@@ -37,8 +37,8 @@ Per-site dev servers: `npm run dev:a` (cafe) · `npm run dev:b` (salon) · `npm 
    with the demos at `/maple-crumb/` and `/willow-lane/`. Old `/naman/…` URLs 301-redirect.
 
 Cross-site links and assets already carry per-site base paths, so nothing breaks at
-the domain root. Before going live, swap the `https://example.com` placeholders
-(list below).
+the domain root. All URLs are set to `https://naman-portfolio-site.vercel.app` —
+when a custom domain arrives it's one find-replace (list below).
 
 ## Repo structure
 
@@ -60,9 +60,10 @@ the domain root. Before going live, swap the `https://example.com` placeholders
 
 ## Placeholders to replace before going live
 
-1. **Domain `https://example.com`** — `src/layouts/BaseLayout.astro` (`siteUrl`) in
-   each site, JSON-LD `url` in both demos' `index.astro`, and every URL in the three
-   `public/robots.txt` + `public/sitemap.xml` (each has a `PLACEHOLDER` comment).
+1. **Domain** — set to `https://naman-portfolio-site.vercel.app` everywhere
+   (`siteUrl` in each site's `BaseLayout.astro`, JSON-LD `url` in both demos'
+   `index.astro`, all three `public/robots.txt` + `public/sitemap.xml`). When a
+   custom domain arrives: find-replace `naman-portfolio-site.vercel.app`.
 2. **Web3Forms access key** — paste your key into `WEB3FORMS_KEY` in the two
    portfolio forms (`index.astro` + `contact.astro`, one constant each). Until then
    they show an honest error — never a fake success. The two demo forms (cafe

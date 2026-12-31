@@ -28,6 +28,21 @@ Three issues found in review of the deployable package; all fixed and re-verifie
 Re-run after these changes: **link-check 264/264**, **contrast ALL PASS**,
 **42/42 width checks** (14 routes incl. the three 404 pages).
 
+## Round 3 — live-URL swap, tilt, third card, new-tab links (2026-12-31)
+
+Four changes requested after the GitHub push; all fixed and re-verified:
+
+| Change | Detail | Verification |
+|---|---|---|
+| `example.com` → real domain | `siteUrl` in 3× `BaseLayout.astro`, JSON-LD `url` in both demos (now each demo's own path), 3× `robots.txt`, 3× `sitemap.xml`; `PLACEHOLDER` comments rewritten to "swap later: one find-replace" | Built output: **0** `example.com` occurrences, **28** `naman-portfolio-site.vercel.app`; canonical + og:image + sitemap `<loc>` + robots `Sitemap:` all checked |
+| Mouse-reactive "site being built" box | Subtle tilt (`±4.5°/6°`) + cursor glow on `Hero3D`; rAF-throttled, transform/custom-prop writes only; gated behind `(hover: hover) and (pointer: fine)` + `prefers-reduced-motion: no-preference` in both JS and CSS; box holds no links so nothing can be blocked | Synthetic `pointermove` sets `--rx: 1.35deg --ry: 1.80deg --mx: 80% --my: 20%` (exact expected math); `pointerleave` resets to `0deg/50%`; under forced reduce (rm-test harness) vars never set; 0 console errors |
+| Third card: demo dashboard | `Demo dashboard — see the enquiries view` card beside the two demo cards; fresh desktop preview screenshot installed at `/previews/dashboard.jpg` (937×838, matching dims attr); grid now 1→2→3 columns (768/1080 breakpoints) | 3 cards in DOM, hrefs `/maple-crumb/`, `/willow-lane/`, `/dashboard/`; lazy image loads 937×838; visual capture confirms card layout + heading "Two sites and a dashboard, open right now" |
+| Demos open in new tab | `target="_blank" rel="noopener"` on: hero-strip links, both demo cards, dashboard card, care-plan link, footer demo + dashboard links (9 total on home) | DOM check: all 9 attrs present; cards `[true,true,true]` |
+
+Re-run after these changes: **link-check 266/266**, **contrast ALL PASS**,
+**42/42 width checks**, reduced-motion harness still PASS (tilt listeners absent
+under forced reduce, still frame renders).
+
 ## Known caveats (honest list)
 1. **Gate F metric substitution** — Lighthouse perf score unavailable here; Performance API
    numbers stand in. Run Lighthouse locally before a real launch.
@@ -37,7 +52,9 @@ Re-run after these changes: **link-check 264/264**, **contrast ALL PASS**,
 3. **Screenshot tooling** — full-page stitching is broken in this browser (tiles repeat the
    viewport), so evidence uses viewport captures; one harness capture lagged a frame and was
    re-verified by reading files from disk (no page bug found — all 9 iframes confirmed to load
-   the correct URLs/h1s).
+   the correct URLs/h1s). In round 3, repeated `screenshot` calls returned byte-identical
+   frames until a `navigate` reset the capture cache — state was confirmed correct via
+   `evaluate` (scroll position, hidden elements) before trusting any image.
 
 ## Evidence index (`qa-evidence/`)
 | File | Shows |

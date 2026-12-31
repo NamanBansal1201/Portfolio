@@ -66,10 +66,10 @@ const faqs = [
     <div class="wrap">
       <div class="hero-strip">
         <span class="small muted">Open the demos:</span>
-        <a href="/maple-crumb/">
+        <a href="/maple-crumb/" target="_blank" rel="noopener">
           Maple &amp; Crumb <span class="tag tag--demo">Demo</span>
         </a>
-        <a href="/willow-lane/">
+        <a href="/willow-lane/" target="_blank" rel="noopener">
           Willow Lane Salon <span class="tag tag--demo">Demo</span>
         </a>
       </div>
@@ -134,14 +134,14 @@ const faqs = [
     <div class="wrap">
       <div class="section-head" data-reveal>
         <p class="eyebrow">Live demos</p>
-        <h2 id="demos-title">Two sites you can open right now</h2>
+        <h2 id="demos-title">Two sites and a dashboard, open right now</h2>
         <p>
           Demo businesses I built to show the work. No invented clients, no borrowed photos of
           someone else's brand.
         </p>
       </div>
       <div class="demos-grid" data-reveal-group>
-        <a class="demo-card" href="/maple-crumb/" data-reveal>
+        <a class="demo-card" href="/maple-crumb/" target="_blank" rel="noopener" data-reveal>
           <div class="preview">
             <div class="preview__bar">
               <span class="preview__dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -168,7 +168,7 @@ const faqs = [
           </p>
           <span class="demo-card__go" aria-hidden="true">Open the site →</span>
         </a>
-        <a class="demo-card" href="/willow-lane/" data-reveal>
+        <a class="demo-card" href="/willow-lane/" target="_blank" rel="noopener" data-reveal>
           <div class="preview">
             <div class="preview__bar">
               <span class="preview__dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -194,6 +194,33 @@ const faqs = [
             booking form.
           </p>
           <span class="demo-card__go" aria-hidden="true">Open the site →</span>
+        </a>
+        <a class="demo-card" href="/dashboard/" target="_blank" rel="noopener" data-reveal>
+          <div class="preview">
+            <div class="preview__bar">
+              <span class="preview__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              dashboard
+            </div>
+            <div class="preview__shot">
+              <span class="preview__ph">Enquiry dashboard — demo data</span>
+              <img
+                src="/previews/dashboard.jpg"
+                alt="Preview of the demo enquiry dashboard with enquiry numbers and sources"
+                width="937"
+                height="838"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </div>
+          </div>
+          <p class="demo-card__head">
+            <strong>Demo dashboard</strong> <span class="tag tag--demo">Demo data</span>
+          </p>
+          <p class="demo-card__body">
+            See the enquiries view — every lead, where it came from, and how fast it
+            got answered. Sample numbers, labeled as demo data.
+          </p>
+          <span class="demo-card__go" aria-hidden="true">Open the dashboard →</span>
         </a>
       </div>
     </div>
@@ -236,7 +263,7 @@ const faqs = [
         </p>
       </div>
       <p class="care__link">
-        <a class="link" href="/dashboard/">Open the demo dashboard</a>
+        <a class="link" href="/dashboard/" target="_blank" rel="noopener">Open the demo dashboard</a>
         <span class="tag tag--demo">Demo data</span>
       </p>
     </div>
@@ -524,6 +551,12 @@ const faqs = [
   @media (min-width: 760px) {
     .demos-grid {
       grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .demos-grid {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 

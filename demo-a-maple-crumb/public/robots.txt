@@ -1,5 +1,5 @@
-# PLACEHOLDER: replace example.com with the real domain before launch
+# Site URL is the Vercel domain. Swap for a custom domain later: one find-replace.
 User-agent: *
 Allow: /
 
-Sitemap: https://example.com/maple-crumb/sitemap.xml
+Sitemap: https://naman-portfolio-site.vercel.app/maple-crumb/sitemap.xml

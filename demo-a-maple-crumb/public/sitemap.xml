@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- PLACEHOLDER: replace example.com with the real domain before launch -->
+<!-- Site URL is the Vercel domain. Swap for a custom domain later: one find-replace. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://example.com/maple-crumb/</loc></url>
-  <url><loc>https://example.com/maple-crumb/menu/</loc></url>
-  <url><loc>https://example.com/maple-crumb/about/</loc></url>
-  <url><loc>https://example.com/maple-crumb/contact/</loc></url>
+  <url><loc>https://naman-portfolio-site.vercel.app/maple-crumb/</loc></url>
+  <url><loc>https://naman-portfolio-site.vercel.app/maple-crumb/menu/</loc></url>
+  <url><loc>https://naman-portfolio-site.vercel.app/maple-crumb/about/</loc></url>
+  <url><loc>https://naman-portfolio-site.vercel.app/maple-crumb/contact/</loc></url>
 </urlset>
